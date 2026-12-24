@@ -82,7 +82,9 @@
 </div>
 
 {#if table}
-	<div class="card scroll">
+	<!-- Focusable, so the arrow keys can scroll it -->
+	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+	<div class="card scroll" role="region" aria-label={m.nav_statistics()} tabindex="0">
 		<table>
 			<thead>
 				<tr>

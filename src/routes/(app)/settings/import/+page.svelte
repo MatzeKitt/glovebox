@@ -241,7 +241,9 @@
 					</select>
 				</div>
 			{/each}
-			<div class="scroll">
+			<!-- Focusable, so the arrow keys can scroll it -->
+			<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+			<div class="scroll" role="region" aria-label={m.step_review()} tabindex="0">
 				<table>
 					<thead>
 						<tr>

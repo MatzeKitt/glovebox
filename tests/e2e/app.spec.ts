@@ -509,6 +509,9 @@ for (const scheme of ['light', 'dark'] as const) {
 		await check('entry form');
 		await panel(page).getByRole('button', { name: 'Other', exact: true }).click();
 		await check('cost form');
+		await page.goto('/statistics');
+		await page.getByRole('button', { name: 'Show table' }).click();
+		await check('statistics table');
 		await page.goto('/reminders');
 		await page.getByRole('button', { name: 'Add reminder' }).click();
 		await panel(page).getByRole('button', { name: 'Something else' }).click();
