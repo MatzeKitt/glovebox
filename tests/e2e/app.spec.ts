@@ -52,6 +52,26 @@ test('a form explains what is missing and warns about unlikely readings', async 
 	await expect(page).toHaveURL('/');
 });
 
+test('a reading shows the distance since the one before', async ({ context }) => {
+	const page = await signIn(context);
+	await addVehicle(page);
+	await addFueling(page, '10000', '40', '1.75');
+	await save(page);
+	for (const reading of ['10069', '11500']) {
+		await addButton(page).click();
+		await panel(page).getByRole('button', { name: 'Odometer', exact: true }).click();
+		await panel(page).getByLabel('Odometer', { exact: true }).fill(reading);
+		await save(page);
+	}
+	for (const path of ['/', '/log']) {
+		await page.goto(path);
+		await expect(page.getByText('+69 km', { exact: true })).toBeVisible();
+		await expect(page.getByText('+1,431 km', { exact: true })).toBeVisible();
+		await expect(page.getByText(/^[+-][\d,]+ km$/)).toHaveCount(2);
+		await page.screenshot({ path: test.info().outputPath(`distance${path === '/' ? '' : '-log'}.png`) });
+	}
+});
+
 test('works offline and syncs to another device afterwards', async ({ context, browser }) => {
 	const user = newUser();
 	const page = await signIn(context, user);

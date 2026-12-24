@@ -19,6 +19,8 @@ export const money = (cents: number) => euros.format(cents / 100);
 export const axisMoney = (cents: number) => wholeEuros.format(cents / 100);
 export const number = (value: number, digits = 0) =>
 	value.toLocaleString(tag, { minimumFractionDigits: digits, maximumFractionDigits: digits });
+const signed = new Intl.NumberFormat(tag, { signDisplay: 'always', maximumFractionDigits: 0 });
+export const difference = (km: number) => `${signed.format(km)} km`;
 export const liters = (ml: number) => `${number(ml / 1000, 2)} ${getLocale() === 'de' ? 'l' : 'L'}`;
 export const literUnit = getLocale() === 'de' ? 'l' : 'L';
 /** For filling a field: no thousands separator to trip over while editing. */

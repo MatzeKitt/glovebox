@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { MediaQuery } from 'svelte/reactivity';
 	import { app } from '#lib/client/app.svelte.ts';
-	import { entryTitle, intervalLower, liters, mediumDate, money, monthYear, number, typeNames } from '#lib/client/format.ts';
+	import { difference, entryTitle, intervalLower, liters, mediumDate, money, monthYear, number, typeNames } from '#lib/client/format.ts';
 	import { openPanel } from '#lib/client/panel.ts';
 	import EntryList from '#lib/components/EntryList.svelte';
 	import Icon from '#lib/components/Icon.svelte';
@@ -98,7 +98,10 @@
 						</span>
 					</th>
 					<td class="muted nowrap">{mediumDate(e.date)}</td>
-					<td class="num end nowrap">{e.odometer ? `${number(e.odometer)} km` : ''}</td>
+					<td class="num end nowrap">
+						{e.odometer ? `${number(e.odometer)} km` : ''}
+						{#if app.distances.has(e.id)}<span class="caption muted difference">{difference(app.distances.get(e.id)!)}</span>{/if}
+					</td>
 					<td class="num end nowrap">{e.fuel ? liters(e.fuel) : ''}</td>
 					<td class="num end strong nowrap">{e.cost !== null ? money(e.cost) : ''}</td>
 				</tr>
@@ -214,6 +217,9 @@
 	}
 	.end {
 		text-align: right;
+	}
+	.difference {
+		display: block;
 	}
 	.entry {
 		display: flex;

@@ -1,6 +1,7 @@
 import { goto } from '$app/navigation';
 import { liveQuery, type Subscription } from 'dexie';
 import { nextOccurrence, today } from '../domain/dates.ts';
+import { distances } from '../domain/stats.ts';
 import { tidyTags } from '../domain/tags.ts';
 import type { DataOf, Entry, Kind, Recurring, Reminder, SyncRequest, SyncResponse, Vehicle } from '../domain/types.ts';
 import { getLocale } from '../paraglide/runtime.js';
@@ -68,6 +69,8 @@ class App {
 	vehicle = $derived(this.vehicles.find((v) => v.id === this.#vehicleId) ?? this.vehicles[0] ?? null);
 	/** Newest first, and only for the current vehicle. */
 	log = $derived(this.entries.filter((e) => e.vehicleId === this.vehicle?.id));
+	/** Kilometers since the reading before, by entry. */
+	distances = $derived(distances(this.entries));
 	lastReading = $derived.by(() => {
 		let best: Entry | null = null;
 		for (const e of this.log) if (e.odometer && (!best || e.odometer > best.odometer!)) best = e;

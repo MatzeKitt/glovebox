@@ -31,6 +31,19 @@ export function readings(entries: Entry[]): Reading[] {
 	return out;
 }
 
+/** How far each entry with a reading is from the reading before it. Expects the newest entry first. */
+export function distances(entries: Entry[]): Map<string, number> {
+	const out = new Map<string, number>();
+	const newer = new Map<string, Entry>();
+	for (const e of entries) {
+		if (!e.odometer) continue;
+		const next = newer.get(e.vehicleId);
+		if (next) out.set(next.id, next.odometer! - e.odometer);
+		newer.set(e.vehicleId, e);
+	}
+	return out;
+}
+
 /** The odometer at the end of a day, interpolated between the readings around it. */
 export function odometerAt(list: Reading[], date: string): number {
 	if (!list.length) return 0;

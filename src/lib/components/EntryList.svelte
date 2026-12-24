@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { app } from '#lib/client/app.svelte.ts';
-	import { entryTitle, liters, money, number, relativeDay, sentence } from '#lib/client/format.ts';
+	import { difference, entryTitle, liters, money, number, relativeDay, sentence } from '#lib/client/format.ts';
 	import { openPanel } from '#lib/client/panel.ts';
 	import type { Entry } from '#lib/domain/types.ts';
 	import { m } from '#lib/paraglide/messages.js';
@@ -23,6 +23,9 @@
 				</span>
 				<span class="end">
 					<span class="strong num nowrap">{entry.type === 'odometer' ? `${number(entry.odometer ?? 0)} km` : money(entry.cost ?? 0)}</span>
+					{#if entry.type === 'odometer' && app.distances.has(entry.id)}
+						<span class="caption muted num nowrap">{difference(app.distances.get(entry.id)!)}</span>
+					{/if}
 					{#if app.pending.has(`entry/${entry.id}`) && app.sync !== 'syncing' && app.sync !== 'synced'}
 						<span class="caption waiting"><Icon name="clock" size={14} />{m.waiting_badge()}</span>
 					{/if}

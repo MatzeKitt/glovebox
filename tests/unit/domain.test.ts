@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import { addMonths, monthEndAnchor, nextOccurrence, occurrences, wallClock } from '../../src/lib/domain/dates.ts';
 import { parseDecimal, parseWhole, toCents, fuelCost } from '../../src/lib/domain/numbers.ts';
-import { averageConsumption, axisTicks, computeStats, costsByTag, labelStep, odometerAt, readings, tanks } from '../../src/lib/domain/stats.ts';
+import { averageConsumption, axisTicks, computeStats, costsByTag, distances, labelStep, odometerAt, readings, tanks } from '../../src/lib/domain/stats.ts';
 import type { Entry } from '../../src/lib/domain/types.ts';
 
 let n = 0;
@@ -72,6 +72,16 @@ describe('statistics', () => {
 		expect(value).toBeCloseTo(7.025);
 		expect(computeStats(log, '2026-12-23').months.map((p) => p.consumption === null)).toEqual([true, false, true, false, true, false, false, true, true, true, true, true]);
 		expect(averageConsumption(log, '2026-06-01', '2026-12-31').doubtful).toBe(0);
+	});
+	test('each reading is compared with the one before, per vehicle', () => {
+		const log = [
+			entry({ id: 'd', date: '2026-02-03', odometer: 1569, type: 'odometer' }),
+			entry({ id: 'x', date: '2026-02-02', odometer: 90, vehicleId: 'other' }),
+			entry({ id: 'c', date: '2026-02-02', type: 'cost' }),
+			entry({ id: 'b', date: '2026-02-01', odometer: 1500 }),
+			entry({ id: 'a', date: '2026-01-01', odometer: 1600 })
+		];
+		expect([...distances(log)]).toEqual([['d', 69], ['b', -100]]);
 	});
 	test('distance is interpolated at month ends and adds up', () => {
 		const s = computeStats(list, '2026-03-15');
