@@ -1,0 +1,13 @@
+services:
+  glovebox:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    # Only reachable from this machine. Point your HTTPS proxy here
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - glovebox:/data
+
+volumes:
+  glovebox:

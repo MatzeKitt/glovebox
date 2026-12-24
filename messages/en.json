@@ -1,0 +1,433 @@
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"nav_overview": "Overview",
+	"nav_log": "Log",
+	"nav_statistics": "Statistics",
+	"nav_reminders": "Reminders",
+	"nav_settings": "Settings",
+	"nav_main": "Main navigation",
+	"menu": "Menu",
+	"menu_open": "Open menu",
+	"close": "Close",
+	"home": "Glovebox, go to overview",
+	"skip": "Skip to content",
+	"add_entry": "Add entry",
+	"save": "Save",
+	"save_changes": "Save changes",
+	"cancel": "Cancel",
+	"delete": "Delete",
+	"undo": "Undo",
+	"back": "Back",
+	"ok": "OK",
+	"edit": "Edit",
+	"type_odometer": "Odometer",
+	"type_fuel": "Fuel",
+	"type_service": "Service",
+	"type_cost": "Other costs",
+	"type_cost_short": "Other",
+	"type_all": "All",
+	"entry_type": "Entry type",
+	"entry_odometer": "Odometer reading",
+	"entry_fuel": "Fueling",
+	"entry_service": "Service record",
+	"entry_cost": "Other cost",
+	"offline": "Offline",
+	"synced": "Everything is synced",
+	"syncing": "Syncing …",
+	"you_are_offline": "You are offline",
+	"signed_out": "Sign in to sync",
+	"sync_failed": "Sync is not working",
+	"waiting": [
+		{
+			"declarations": [
+				"input count",
+				"local n = count: plural"
+			],
+			"selectors": [
+				"n"
+			],
+			"match": {
+				"n=one": "{count} entry waiting",
+				"n=other": "{count} entries waiting"
+			}
+		}
+	],
+	"nothing_waiting": "Nothing waiting",
+	"waiting_badge": "Waiting",
+	"synced_text": "Your log is the same on all your devices, and it is all on this device too.",
+	"offline_text": "Keep going, nothing gets lost. New entries wait here and sync by themselves once you are back. If an entry was also edited on another device, the newest edit wins.",
+	"signed_out_text": "Your session has expired. You can keep using Glovebox, and everything waits here until you sign in again.",
+	"sync_failed_text": "The server reported a problem. Your entries are safe on this device, and Glovebox keeps trying.",
+	"sync_now": "Try to sync now",
+	"sync_title": "Sync",
+	"odometer": "Odometer",
+	"read_on": "Read {when}",
+	"update": "Update",
+	"update_reading": "Update reading",
+	"km_this_month": "{km} km so far in {month}",
+	"km_this_year": "{km} km so far in {year}",
+	"km_per_month": "Kilometers per month",
+	"no_reading": "No reading yet",
+	"period_so_far": "{period} so far",
+	"last_period_was": "{period} was {amount}",
+	"all_statistics": "All statistics",
+	"coming_up": "Coming up",
+	"latest_entries": "Latest entries",
+	"open_log": "Open log",
+	"nothing_coming": "Nothing planned. Reminders and recurring costs show up here.",
+	"no_entries": "No entries yet. Your first fueling or odometer reading is a good start.",
+	"next_up": "Next up: {title}, {when}.",
+	"all_quiet": "Nothing is due.",
+	"today": "today",
+	"yesterday": "yesterday",
+	"overdue": [
+		{
+			"declarations": [
+				"input count",
+				"local n = count: plural"
+			],
+			"selectors": [
+				"n"
+			],
+			"match": {
+				"n=one": "{count} day overdue",
+				"n=other": "{count} days overdue"
+			}
+		}
+	],
+	"added_for_you": "added for you",
+	"welcome": "Welcome to Glovebox",
+	"welcome_text": "Which car do you want to keep track of?",
+	"welcome_import": "Or bring your history from LubeLogger",
+	"loading": "Loading your log …",
+	"vehicle": "Vehicle",
+	"vehicles": "Vehicles",
+	"vehicle_switch": "Switch vehicle, current:",
+	"vehicle_add": "Add vehicle",
+	"vehicle_edit": "Edit vehicle",
+	"vehicle_edit_named": "Edit {name}",
+	"vehicle_name": "Name",
+	"vehicle_name_hint": "Passat Variant",
+	"vehicle_plate": "License plate",
+	"vehicle_reminder": "Remind me every month to enter the odometer reading",
+	"vehicle_delete_confirm": "Delete {name} with all entries and reminders? This also happens on your other devices.",
+	"vehicle_delete": "Delete vehicle",
+	"new_entry": "New entry",
+	"edit_entry": "Edit entry",
+	"date": "Date",
+	"time": "Time",
+	"cost": "Cost",
+	"liters": "Fuel",
+	"price_per_liter": "Price per liter",
+	"total": "Total",
+	"since_full": "Since last full tank",
+	"not_full": "Not a full tank",
+	"not_enough": "Not enough data",
+	"filled_full": "Filled to full",
+	"filled_full_hint": "Needed to work out consumption",
+	"missed": "I forgot to enter a fueling before this one",
+	"what_done": "What was done?",
+	"what_done_hint": "Oil service",
+	"what_for": "What was it for?",
+	"what_for_hint": "Parking permit",
+	"tags": "Tags",
+	"new_tag": "New tag",
+	"add_tag": "Add tag",
+	"note": "Note",
+	"repeats": "Repeats",
+	"once": "Once",
+	"monthly": "Monthly",
+	"quarterly": "Quarterly",
+	"halfyearly": "6 months",
+	"yearly": "Yearly",
+	"monthly_l": "monthly",
+	"quarterly_l": "quarterly",
+	"halfyearly_l": "every 6 months",
+	"yearly_l": "yearly",
+	"repeat_hint": "Pick an interval and Glovebox adds this cost for you each time.",
+	"repeat_next": "Added again on {date}, without you doing anything.",
+	"repeat_first": "Added on {date} for the first time.",
+	"part_of_recurring": "Part of a recurring cost",
+	"edit_recurring": "Edit recurring cost",
+	"odo_low": "That is lower than your reading of {km} km on {date}. Check the number before you save.",
+	"odo_high": "That is higher than your reading of {km} km on {date}. Check the number before you save.",
+	"odo_diff": "+{km} km since {date}",
+	"odo_first": "Your first reading",
+	"error_odometer": "Enter the kilometers as a whole number.",
+	"error_amount": "Enter an amount, such as {example}.",
+	"error_liters": "Enter how much fuel you added, such as {example}.",
+	"error_title": "Enter a short name.",
+	"error_date": "Pick a date.",
+	"saved": "Saved",
+	"saved_offline": "Saved on this device. It syncs when you are back online.",
+	"entry_deleted": "Entry deleted",
+	"save_failed": "That could not be saved on this device. Check if there is storage left and try again.",
+	"tag_maintenance": "Maintenance",
+	"tag_repair": "Repair",
+	"tag_accident": "Accident",
+	"tag_tires": "Tires",
+	"tag_upgrade": "Upgrade",
+	"tag_insurance": "Insurance",
+	"tag_tax": "Tax",
+	"tag_care": "Care",
+	"tag_toll": "Toll",
+	"tag_parking": "Parking",
+	"untagged": "No tag",
+	"log_text": "Everything that happened to your {vehicle}, newest first.",
+	"search": "Search entries and tags",
+	"col_entry": "Entry",
+	"col_fuel": "Fuel",
+	"no_match": "No entries match. Try another type or a shorter search.",
+	"show_older": "Show older entries",
+	"log_summary": [
+		{
+			"declarations": [
+				"input count",
+				"local n = count: plural"
+			],
+			"selectors": [
+				"n"
+			],
+			"match": {
+				"n=one": "{count} entry, {amount} in total",
+				"n=other": "{count} entries, {amount} in total"
+			}
+		}
+	],
+	"stats_text": "What your {vehicle} costs, and how far it goes.",
+	"interval": "Interval",
+	"by_month": "Monthly",
+	"by_year": "Yearly",
+	"previous_year": "Previous year",
+	"next_year": "Next year",
+	"cost_types": "Cost types",
+	"show_table": "Show table",
+	"show_charts": "Show charts",
+	"costs": "Costs",
+	"distance": "Distance",
+	"consumption": "Fuel consumption",
+	"consumption_hint": "L/100 km, full tanks only",
+	"tanks_left_out": [
+		{
+			"declarations": [
+				"input count",
+				"local n = count: plural"
+			],
+			"selectors": [
+				"n"
+			],
+			"match": {
+				"n=one": "{count} tank left out: it used too little fuel for the distance, so a fueling is probably missing from the log.",
+				"n=other": "{count} tanks left out: they used too little fuel for the distance, so fuelings are probably missing from the log."
+			}
+		}
+	],
+	"per_month": "{value} per month",
+	"per_year": "{value} per year",
+	"cents_per_km": "{value} cents per km",
+	"by_tag": "Service and other costs by tag",
+	"all_years": "All years, {from} to {to}",
+	"year_x": "Year {year}",
+	"no_data": "No data",
+	"month": "Month",
+	"year": "Year",
+	"reminders_text": "Glovebox tells you when something is due, even when the app is closed.",
+	"add_reminder": "Add reminder",
+	"your_reminders": "Your reminders",
+	"no_reminders": "No reminders yet.",
+	"recurring_costs": "Recurring costs",
+	"recurring_text": "These add themselves to your log on the due date.",
+	"no_recurring": "None yet. Pick an interval when you add another cost.",
+	"next_on": "{interval}, next on {date}",
+	"push": "Push",
+	"in_app_only": "In app only",
+	"done": "Done",
+	"new_reminder": "New reminder",
+	"edit_reminder": "Edit reminder",
+	"remind_about": "Remind me about",
+	"remind_odometer": "Odometer reading",
+	"remind_other": "Something else",
+	"remind_to": "Remind me to",
+	"remind_to_hint": "Change the wiper blades",
+	"reminder_odometer_title": "Enter odometer reading",
+	"reminder_odometer_hint": "Done by itself as soon as you save a reading.",
+	"next_date": "Next on",
+	"reminder_when": "{date} at {time}.",
+	"shorter_months": "Shorter months use their last day.",
+	"last_day": "Always on the last day of the month.",
+	"push_notification": "Push notification",
+	"push_hint": "On every device where push is on",
+	"save_reminder": "Save reminder",
+	"reminder_deleted": "Reminder deleted",
+	"recurring_deleted": "Recurring cost stopped",
+	"recurring_delete_hint": "Entries already in your log stay there.",
+	"recurring_stop": "Stop",
+	"reminder_done": "Done, next on {date}",
+	"reminder_done_once": "Reminder done",
+	"push_devices": "Push on your devices",
+	"this_device": "This device",
+	"push_on": "You get a notification when something is due",
+	"push_off": "Off. Reminders only show inside the app",
+	"push_blocked": "Notifications are blocked. Allow them for Glovebox in your device settings.",
+	"push_unsupported": "This browser can’t receive notifications.",
+	"push_install": "On iPhone and iPad, add Glovebox to your home screen first: Share, then Add to Home Screen.",
+	"push_offline": "You need a connection to change this.",
+	"push_test": "Send a test notification",
+	"push_test_sent": "Test notification sent",
+	"push_failed": "That did not work. Please try again in a moment.",
+	"push_remove": "Turn off push on {name}",
+	"push_odometer_title": "What does the odometer say?",
+	"push_odometer_body": "{vehicle} was at {km} km on {date}. Tap to enter the new reading.",
+	"push_odometer_body_first": "Tap to enter the reading for {vehicle}.",
+	"push_reminder_body": "Due today for {vehicle}.",
+	"push_test_body": "Notifications work on this device.",
+	"settings_text": "These apply to you on this device.",
+	"appearance": "Appearance",
+	"appearance_text": "System follows your device, day and night.",
+	"system": "System",
+	"light": "Light",
+	"dark": "Dark",
+	"language": "Language",
+	"language_text": "For the app and for push notifications.",
+	"overview_period": "Statistics on the overview",
+	"overview_period_text": "The period that costs and distance cover.",
+	"this_month": "This month",
+	"this_year": "This year",
+	"import_title": "Import from LubeLogger",
+	"import_text": "Bring your history along. You can run it again at any time.",
+	"import_start": "Start import",
+	"signed_in_as": "Signed in as {name}",
+	"signed_in_text": "You stay signed in on this device, also while it is offline.",
+	"sign_out": "Sign out",
+	"sign_out_confirm": "Sign out and remove your log from this device? It stays on the server.",
+	"sign_out_waiting": [
+		{
+			"declarations": [
+				"input count",
+				"local n = count: plural"
+			],
+			"selectors": [
+				"n"
+			],
+			"match": {
+				"n=one": "{count} entry has not been synced and will be lost. Sign out anyway?",
+				"n=other": "{count} entries have not been synced and will be lost. Sign out anyway?"
+			}
+		}
+	],
+	"sign_out_offline": "You need a connection to sign out.",
+	"sign_in": "Sign in",
+	"sign_in_with": "Sign in with {provider}",
+	"tagline": "Everything about your car, always with you.",
+	"sign_in_hint": "You need a connection to sign in. After that, Glovebox also works offline.",
+	"sign_in_failed": "Signing in did not work. Please try again.",
+	"sign_in_unreachable": "{provider} can’t be reached right now. Please try again in a moment.",
+	"import_intro": "Bring your whole history along. It takes three steps.",
+	"step_connect": "Connect",
+	"step_review": "Review",
+	"step_done": "Done",
+	"source": "Source",
+	"from_server": "From your server",
+	"from_files": "From CSV files",
+	"ll_address": "LubeLogger address",
+	"ll_key": "API key",
+	"ll_key_hint": "Create one in your LubeLogger account. View access is enough. Glovebox forgets it after the import.",
+	"check": "Check what is there",
+	"checking": "Reading LubeLogger …",
+	"drop_files": "Choose your CSV files",
+	"drop_files_hint": "One file per record type, as LubeLogger exports them",
+	"file_group": "What is in {file}?",
+	"file_unknown": "{file} does not look like a LubeLogger export.",
+	"choose": "Please choose",
+	"err_unreachable": "LubeLogger did not answer. Check the address and if your Glovebox server can reach it.",
+	"err_denied": "LubeLogger did not accept the key.",
+	"err_unexpected": "The answer did not look like LubeLogger. Check the address.",
+	"err_invalid": "Enter the full address with https:// and the API key.",
+	"err_offline": "You need a connection for this.",
+	"err_empty": "There are no vehicles in LubeLogger that this key can see.",
+	"review_text": "Here is where your LubeLogger records go. Leave out what you don’t need.",
+	"col_ll": "In LubeLogger",
+	"col_records": "Records",
+	"col_new": "New",
+	"col_gb": "In Glovebox",
+	"col_tag": "Gets the tag",
+	"g_odometer": "Odometer",
+	"g_fuel": "Fuel",
+	"g_service": "Service",
+	"g_repair": "Repairs",
+	"g_upgrade": "Upgrades",
+	"g_tax": "Taxes",
+	"g_reminder": "Reminders",
+	"import_into": "Import into",
+	"new_vehicle": "New vehicle: {name}",
+	"note_keep": "Existing tags, notes, and dates come along. Service and tax records only get a new tag if they have none. Records you already imported are skipped.",
+	"note_left": "Supplies, plans, equipment, inspections, files, and entries from the Notes tab stay behind, because Glovebox has no place for them.",
+	"note_reminders": "Reminders come over with their next date, but LubeLogger does not say how often they repeat.",
+	"note_safe": "LubeLogger itself is not changed.",
+	"note_skipped": [
+		{
+			"declarations": [
+				"input count",
+				"local n = count: plural"
+			],
+			"selectors": [
+				"n"
+			],
+			"match": {
+				"n=one": "{count} record can’t be imported, because it has no date.",
+				"n=other": "{count} records can’t be imported, because they have no date."
+			}
+		}
+	],
+	"note_mileage": [
+		{
+			"declarations": [
+				"input count",
+				"local n = count: plural"
+			],
+			"selectors": [
+				"n"
+			],
+			"match": {
+				"n=one": "{count} reminder only depends on the odometer. Glovebox reminds you by date, so it stays behind.",
+				"n=other": "{count} reminders only depend on the odometer. Glovebox reminds you by date, so they stay behind."
+			}
+		}
+	],
+	"import_button": [
+		{
+			"declarations": [
+				"input count",
+				"local n = count: plural"
+			],
+			"selectors": [
+				"n"
+			],
+			"match": {
+				"n=one": "Import {count} record",
+				"n=other": "Import {count} records"
+			}
+		}
+	],
+	"import_nothing": "Nothing new to import",
+	"imported": [
+		{
+			"declarations": [
+				"input count",
+				"local n = count: plural"
+			],
+			"selectors": [
+				"n"
+			],
+			"match": {
+				"n=one": "{count} record imported",
+				"n=other": "{count} records imported"
+			}
+		}
+	],
+	"imported_text": "It is on this device and will be on your other devices after their next sync.",
+	"to_overview": "Go to overview",
+	"not_found": "This page does not exist.",
+	"something_wrong": "Something went wrong.",
+	"signed_in_with": "Signed in with {provider}"
+}

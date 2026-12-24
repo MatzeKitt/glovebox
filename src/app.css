@@ -1,0 +1,260 @@
+@import '@fontsource-variable/dm-sans/wght.css';
+@import '@fontsource/young-serif/400.css';
+
+/* The interface has no color of its own. Color means fuel, service, other costs, or a state that needs attention. */
+:root {
+	--canvas: #ffffff;
+	--raised: #ffffff;
+	--fill: #f2f2f2;
+	--selected: #ebebeb;
+	--sidebar: #fafafa;
+	--border: #e8e8e8;
+	--control: #8c8c8c;
+	--fg: #0a0a0a;
+	--muted: #5e5e5e;
+	--primary: #0a0a0a;
+	--on-primary: #ffffff;
+	--inverse: #111111;
+	--inverse-fg: #fafafa;
+	--bar: #cfcfcf;
+	--fuel: #2a6fdb;
+	--service: #d9730d;
+	--cost: #7a5af0;
+	--ok: #206b38;
+	--ok-soft: #ebfaed;
+	--warn: #864e18;
+	--warn-soft: #fff6e4;
+	--danger: #b32228;
+	--danger-soft: #fff1f0;
+	--scrim: rgba(18, 17, 16, 0.4);
+	--shadow: 0 2px 4px rgba(31, 29, 27, 0.06), 0 16px 40px -8px rgba(31, 29, 27, 0.2);
+	--display: 'Young Serif', Georgia, serif;
+	color-scheme: light;
+}
+
+:root.dark {
+	--canvas: #000000;
+	--raised: #121212;
+	--fill: #171717;
+	--selected: #1f1f1f;
+	--sidebar: #0a0a0a;
+	--border: #242424;
+	--control: #6b6b6b;
+	--fg: #ededed;
+	--muted: #a1a1a1;
+	--primary: #ededed;
+	--on-primary: #000000;
+	--inverse: #1f1f1f;
+	--inverse-fg: #ededed;
+	--bar: #4a4a4a;
+	--fuel: #4c8bf0;
+	--service: #d9822b;
+	--cost: #9a7bf5;
+	--ok: #83d494;
+	--ok-soft: #1a2b1d;
+	--warn: #f5ca7a;
+	--warn-soft: #342611;
+	--danger: #ff8f8d;
+	--danger-soft: #3b1e1e;
+	--scrim: rgba(0, 0, 0, 0.6);
+	--shadow: 0 2px 4px rgba(0, 0, 0, 0.4), 0 16px 40px -8px rgba(0, 0, 0, 0.7);
+	color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+	background: var(--canvas);
+}
+
+body {
+	margin: 0;
+	background: var(--canvas);
+	color: var(--fg);
+	font: 400 15px/22px 'DM Sans Variable', system-ui, sans-serif;
+	-webkit-font-smoothing: antialiased;
+	overflow-wrap: break-word;
+}
+
+h1, h2, h3, p, ul, ol, dl, dd, fieldset {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	min-width: 0;
+}
+
+ul, ol {
+	list-style: none;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+button, input, select, textarea {
+	font: inherit;
+	color: inherit;
+	margin: 0;
+}
+
+button {
+	border: 0;
+	background: none;
+	padding: 0;
+	text-align: inherit;
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+}
+
+button:disabled {
+	cursor: default;
+}
+
+svg {
+	flex: none;
+	display: block;
+}
+
+:focus-visible {
+	outline: 2px solid var(--fg);
+	outline-offset: 2px;
+}
+
+.display {
+	font: 400 24px/32px var(--display);
+	letter-spacing: -0.015em;
+}
+
+.muted { color: var(--muted); }
+.caption { font-size: 13px; line-height: 18px; }
+.strong { font-weight: 500; }
+.num { font-variant-numeric: tabular-nums; }
+.nowrap { white-space: nowrap; }
+.heading { font-size: 18px; line-height: 26px; font-weight: 600; }
+.subheading { font-size: 15px; line-height: 22px; font-weight: 600; }
+
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 44px;
+	padding: 0 18px;
+	border-radius: 12px;
+	font-weight: 500;
+	text-align: center;
+	box-shadow: inset 0 0 0 1px var(--border);
+	background: var(--canvas);
+}
+.button:hover { background: var(--fill); }
+.button.primary {
+	background: var(--primary);
+	color: var(--on-primary);
+	box-shadow: none;
+}
+.button.primary:hover { opacity: 0.86; }
+.button.danger {
+	color: var(--danger);
+	background: none;
+	box-shadow: none;
+}
+.button.danger:hover { background: var(--danger-soft); }
+.button:disabled { opacity: 0.5; }
+
+.icon-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: none;
+	width: 44px;
+	height: 44px;
+	border-radius: 12px;
+}
+.icon-button:hover { background: var(--fill); }
+.icon-button:disabled { opacity: 0.3; background: none; }
+
+.field {
+	display: block;
+	width: 100%;
+	min-width: 0;
+	height: 48px;
+	padding: 0 14px;
+	border-radius: 12px;
+	border: 1px solid var(--control);
+	background: var(--canvas);
+	/* Below 16px, iPhones zoom into the field */
+	font-size: 16px;
+	appearance: none;
+}
+/* Safari only centers the text of these in a flex box, and the iPhone centers it sideways too */
+input[type='date'].field,
+input[type='time'].field {
+	display: flex;
+	align-items: center;
+}
+.field::-webkit-date-and-time-value {
+	text-align: left;
+}
+select.field {
+	padding-right: 40px;
+	background: var(--canvas) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%238c8c8c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center;
+}
+textarea.field {
+	height: 76px;
+	padding: 11px 14px;
+	resize: vertical;
+}
+.field[aria-invalid='true'] { border-color: var(--danger); }
+.field::placeholder { color: var(--muted); opacity: 0.75; }
+
+.label {
+	display: block;
+	margin-bottom: 6px;
+	font-size: 13px;
+	line-height: 18px;
+	font-weight: 500;
+}
+
+.card {
+	border: 1px solid var(--border);
+	border-radius: 16px;
+	background: var(--canvas);
+}
+
+.tag {
+	display: inline-flex;
+	align-items: center;
+	height: 22px;
+	padding: 0 8px;
+	border-radius: 6px;
+	background: var(--fill);
+	color: var(--muted);
+	font-size: 12px;
+	font-weight: 500;
+	white-space: nowrap;
+}
+
+.error { color: var(--danger); font-size: 13px; line-height: 18px; margin-top: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after {
+		animation: none !important;
+		transition: none !important;
+	}
+}

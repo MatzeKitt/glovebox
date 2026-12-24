@@ -1,0 +1,26 @@
+// Draws the PNG icons from one shape. Run again after changing the logo: node scripts/icons.mjs
+import { chromium } from '@playwright/test';
+
+const logo = (size, box, fg, cut) =>
+	`<svg xmlns="http://www.w3.org/2000/svg" width="${box}" height="${box}" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="5" fill="${fg}"/><path d="M5.5 11.5h13" stroke="${cut}" stroke-width="1.6" stroke-linecap="round"/><rect x="10" y="10" width="4" height="5" rx="1.5" fill="${cut}"/></svg>`;
+
+const icons = [
+	{ file: 'icon-192', size: 192, scale: 0.66, radius: 0.22 },
+	{ file: 'icon-512', size: 512, scale: 0.66, radius: 0.22 },
+	{ file: 'maskable-512', size: 512, scale: 0.56, radius: 0 },
+	{ file: 'apple-touch-icon', size: 180, scale: 0.64, radius: 0 }
+];
+
+const browser = await chromium.launch();
+const page = await browser.newPage();
+const shoot = async (file, size, html) => {
+	await page.setViewportSize({ width: size, height: size });
+	await page.setContent(`<body style="margin:0;background:transparent">${html}</body>`);
+	await page.screenshot({ path: `static/icons/${file}.png`, omitBackground: true });
+};
+for (const { file, size, scale, radius } of icons) {
+	await shoot(file, size, `<div style="width:${size}px;height:${size}px;display:grid;place-items:center;background:#0a0a0a;border-radius:${size * radius}px">${logo(size, size * scale, '#ffffff', '#0a0a0a')}</div>`);
+}
+// Android only uses the outline of the badge, so the latch has to be a real hole
+await shoot('badge', 96, `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 24 24"><mask id="m"><rect width="24" height="24" fill="#fff"/><path d="M5.5 11.5h13" stroke="#000" stroke-width="1.8" stroke-linecap="round"/><rect x="10" y="10" width="4" height="5" rx="1.5" fill="#000"/></mask><rect x="2" y="4" width="20" height="16" rx="5" fill="#fff" mask="url(#m)"/></svg>`);
+await browser.close();

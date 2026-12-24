@@ -1,0 +1,8 @@
+{
+	"extends": "$app/tsconfig",
+	"compilerOptions": {
+		"strict": true
+	},
+	"include": ["src", "tests/**/*.ts", "vite.config.ts", "drizzle.config.ts", "playwright.config.ts"],
+	"exclude": ["src/service-worker"]
+}
