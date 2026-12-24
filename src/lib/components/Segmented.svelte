@@ -4,12 +4,12 @@
 		options,
 		value,
 		onchange
-	}: { label: string; options: { value: T; label: string }[]; value: T; onchange: (value: T) => void } = $props();
+	}: { label: string; options: { value: T; label: string; lang?: string }[]; value: T; onchange: (value: T) => void } = $props();
 </script>
 
 <div class="segmented" role="group" aria-label={label}>
 	{#each options as option (option.value)}
-		<button type="button" aria-pressed={option.value === value} onclick={() => onchange(option.value)}>
+		<button type="button" lang={option.lang} aria-pressed={option.value === value} onclick={() => onchange(option.value)}>
 			{option.label}
 		</button>
 	{/each}
@@ -38,7 +38,8 @@
 	button[aria-pressed='true'] {
 		background: var(--raised);
 		color: var(--fg);
-		box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+		/* The difference in background alone is too faint to tell what is selected */
+		box-shadow: inset 0 0 0 1px var(--control);
 	}
 	:global(.dark) button[aria-pressed='true'] {
 		background: #2b2b2b;

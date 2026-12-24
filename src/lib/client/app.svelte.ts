@@ -57,7 +57,7 @@ class App {
 	pending = $state.raw<Set<string>>(new Set());
 	#vehicleId = $state(localStorage.getItem(VEHICLE) ?? '');
 
-	toast = $state.raw<{ text: string; undo?: () => void; id: number } | null>(null);
+	toast = $state.raw<{ text: string; undo?: () => void; problem: boolean; id: number } | null>(null);
 
 	db: LocalDb | null = null;
 	#subscription: Subscription | null = null;
@@ -244,7 +244,7 @@ class App {
 			await write(this.db, writes);
 		} catch (error) {
 			console.error(error);
-			this.notify(m.save_failed());
+			this.notifyProblem(m.save_failed());
 			return false;
 		}
 		this.requestSync();
@@ -252,9 +252,25 @@ class App {
 	}
 
 	notify(text: string, undo?: () => void) {
+		this.toast = { text, undo, problem: false, id: Date.now() };
+		this.releaseToast();
+	}
+
+	/** Stays until it is closed, and also shows on top of an open panel. */
+	notifyProblem(text: string) {
+		this.holdToast();
+		this.toast = { text, problem: true, id: Date.now() };
+	}
+
+	/** Nobody loses the undo button while they are on their way to it. */
+	holdToast() {
 		clearTimeout(this.#toastTimer);
-		this.toast = { text, undo, id: Date.now() };
-		this.#toastTimer = setTimeout(() => (this.toast = null), undo ? 7000 : 4000);
+	}
+
+	releaseToast() {
+		clearTimeout(this.#toastTimer);
+		if (this.toast?.problem) return;
+		this.#toastTimer = setTimeout(() => (this.toast = null), this.toast?.undo ? 10_000 : 4000);
 	}
 
 	notifySaved() {

@@ -5,6 +5,8 @@
 	let { tags = $bindable(), suggestions }: { tags: string[]; suggestions: string[] } = $props();
 
 	let text = $state('');
+	/** Read out, since the new tag shows up before the field and not after it. */
+	let added = $state('');
 	const known = $derived([...new Set([...suggestions, ...tags])]);
 
 	/** Also takes over a tag that was typed but not added. */
@@ -12,6 +14,7 @@
 		const typed = tagName(text.trim().slice(0, 40));
 		const tag = known.find((t) => t.toLowerCase() === typed.toLowerCase()) ?? typed;
 		if (tag && !tags.includes(tag) && tags.length < 20) tags = [...tags, tag];
+		if (tag) added = tag;
 		text = '';
 	}
 </script>
@@ -45,6 +48,7 @@
 		/>
 		<button type="button" class="button" onclick={commit}>{m.add_tag()}</button>
 	</div>
+	<span class="visually-hidden" role="status">{added}</span>
 </div>
 
 <style>

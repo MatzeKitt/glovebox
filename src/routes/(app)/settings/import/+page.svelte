@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { tick } from 'svelte';
 	import Papa from 'papaparse';
 	import { app, HttpError } from '#lib/client/app.svelte.ts';
 	import type { Write } from '#lib/client/repo.ts';
@@ -19,6 +20,8 @@
 	}
 
 	let step = $state<1 | 2 | 3>(1);
+	let stage: HTMLElement;
+	const stepNames = [m.step_connect(), m.step_review(), m.step_done()];
 	let source = $state<'server' | 'files'>('server');
 	let address = $state('');
 	let key = $state('');
@@ -68,6 +71,13 @@
 	const unusable = $derived(vehicles.reduce((a, v) => a + v.skipped, 0));
 	const byMileage = $derived(vehicles.reduce((a, v) => a + v.byMileage, 0));
 
+	/** Each step replaces the one before, along with the button that was just pressed. */
+	async function goTo(next: typeof step) {
+		step = next;
+		await tick();
+		stage.focus();
+	}
+
 	async function review(found: ImportedVehicle[]) {
 		if (!found.length) {
 			problem = 'empty';
@@ -82,11 +92,12 @@
 			})
 		);
 		vehicles = found;
-		step = 2;
+		await goTo(2);
 	}
 
 	async function check(event: SubmitEvent) {
 		event.preventDefault();
+		if (busy) return;
 		problem = '';
 		busy = true;
 		try {
@@ -136,6 +147,7 @@
 	}
 
 	async function run() {
+		if (busy) return;
 		busy = true;
 		const writes: Write[] = [];
 		const ids: Record<string, string> = {};
@@ -159,131 +171,135 @@
 		if (!ok) return;
 		if (first) app.selectVehicle(first);
 		imported = total;
-		step = 3;
+		await goTo(3);
 	}
 </script>
 
 <PageHead title={m.import_title()} text={m.import_intro()} />
 
 <ol class="steps">
-	{#each [m.step_connect(), m.step_review(), m.step_done()] as name, i (name)}
+	{#each stepNames as name, i (name)}
 		<li class={{ current: step === i + 1 }} aria-current={step === i + 1 ? 'step' : undefined}><span>{i + 1}</span>{name}</li>
 	{/each}
 </ol>
 
-{#if step === 1}
-	<form class="card" onsubmit={check} novalidate>
-		<Segmented
-			label={m.source()}
-			value={source}
-			onchange={(v) => {
-				source = v;
-				problem = '';
-			}}
-			options={[{ value: 'server' as const, label: m.from_server() }, { value: 'files' as const, label: m.from_files() }]}
-		/>
-		{#if source === 'server'}
-			<div>
-				<label class="label" for="address">{m.ll_address()}</label>
-				<input id="address" class="field" type="url" autocapitalize="none" autocomplete="off" placeholder="https://lubelogger.example.com" bind:value={address} />
-			</div>
-			<div>
-				<label class="label" for="key">{m.ll_key()}</label>
-				<input id="key" class="field" type="password" autocomplete="off" bind:value={key} />
-				<p class="caption muted hint">{m.ll_key_hint()}</p>
-			</div>
-		{:else}
-			<label class="drop">
-				<Icon name="import" size={24} />
-				<span class="strong">{m.drop_files()}</span>
-				<span class="caption muted">{m.drop_files_hint()}</span>
-				<input type="file" accept=".csv,text/csv" multiple onchange={(e) => read(e.currentTarget.files)} />
-			</label>
-			{#each files as file (file.name)}
-				{#if !file.rows.length}
-					<p class="error">{m.file_unknown({ file: file.name })}</p>
-				{:else}
-					<div>
-						<label class="label" for="group-{file.name}">{m.file_group({ file: file.name })}</label>
-						<select id="group-{file.name}" class="field" bind:value={file.group}>
-							{#if file.ask}<option value="" disabled>{m.choose()}</option>{/if}
-							{#each rows as row (row.group)}<option value={row.group}>{row.name}</option>{/each}
-						</select>
-					</div>
-				{/if}
+<div bind:this={stage} role="group" aria-label={stepNames[step - 1]} tabindex="-1">
+	{#if step === 1}
+		<form class="card" onsubmit={check} novalidate>
+			<Segmented
+				label={m.source()}
+				value={source}
+				onchange={(v) => {
+					source = v;
+					problem = '';
+				}}
+				options={[{ value: 'server' as const, label: m.from_server() }, { value: 'files' as const, label: m.from_files() }]}
+			/>
+			{#if source === 'server'}
+				<div>
+					<label class="label" for="address">{m.ll_address()}</label>
+					<input id="address" class="field" type="url" autocapitalize="none" autocomplete="off" placeholder="https://lubelogger.example.com" bind:value={address} />
+				</div>
+				<div>
+					<label class="label" for="key">{m.ll_key()}</label>
+					<input id="key" class="field" type="password" autocomplete="off" bind:value={key} />
+					<p class="caption muted hint">{m.ll_key_hint()}</p>
+				</div>
+			{:else}
+				<label class="drop">
+					<Icon name="import" size={24} />
+					<span class="strong">{m.drop_files()}</span>
+					<span class="caption muted">{m.drop_files_hint()}</span>
+					<input type="file" accept=".csv,text/csv" multiple onchange={(e) => read(e.currentTarget.files)} />
+				</label>
+				{#each files as file, i (file.name)}
+					{#if !file.rows.length}
+						<p class="error" role="alert">{m.file_unknown({ file: file.name })}</p>
+					{:else}
+						<div>
+							<label class="label" for="group-{i}">{m.file_group({ file: file.name })}</label>
+							<select id="group-{i}" class="field" bind:value={file.group}>
+								{#if file.ask}<option value="" disabled>{m.choose()}</option>{/if}
+								{#each rows as row (row.group)}<option value={row.group}>{row.name}</option>{/each}
+							</select>
+						</div>
+					{/if}
+				{/each}
+			{/if}
+			{#if problem}<p class="problem" role="alert">{(problems[problem] ?? m.err_unexpected)()}</p>{/if}
+			<button type="submit" class="button primary" aria-disabled={busy} disabled={source === 'files' && !filesReady}>{busy ? m.checking() : m.check()}</button>
+		</form>
+	{:else if step === 2}
+		<div class="review">
+			<p class="muted">{m.review_text()}</p>
+			{#each vehicles as v (v.id)}
+				<div class="target">
+					<label class="label" for="target-{v.id}">{v.id === 'files' ? '' : `${v.name}${v.plate ? `, ${v.plate}` : ''}: `}{m.import_into()}</label>
+					<select id="target-{v.id}" class="field" bind:value={targets[v.id]}>
+						<option value="new">{m.new_vehicle({ name: v.name })}</option>
+						{#each app.vehicles as own (own.id)}<option value={own.id}>{own.name}{own.plate ? `, ${own.plate}` : ''}</option>{/each}
+					</select>
+				</div>
 			{/each}
-		{/if}
-		{#if problem}<p class="problem" role="alert">{(problems[problem] ?? m.err_unexpected)()}</p>{/if}
-		<button type="submit" class="button primary" disabled={busy || (source === 'files' && !filesReady)}>{busy ? m.checking() : m.check()}</button>
-	</form>
-{:else if step === 2}
-	<div class="review">
-		<p class="muted">{m.review_text()}</p>
-		{#each vehicles as v (v.id)}
-			<div class="target">
-				<label class="label" for="target-{v.id}">{v.id === 'files' ? '' : `${v.name}${v.plate ? `, ${v.plate}` : ''}: `}{m.import_into()}</label>
-				<select id="target-{v.id}" class="field" bind:value={targets[v.id]}>
-					<option value="new">{m.new_vehicle({ name: v.name })}</option>
-					{#each app.vehicles as own (own.id)}<option value={own.id}>{own.name}{own.plate ? `, ${own.plate}` : ''}</option>{/each}
-				</select>
+			<!-- Focusable, so the arrow keys can scroll it -->
+			<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+			<div class="scroll" role="region" aria-label={m.step_review()} tabindex="0">
+				<table>
+					<thead>
+						<tr>
+							<th scope="col">{m.col_ll()}</th>
+							<th scope="col" class="end">{m.col_records()}</th>
+							<th scope="col" class="end">{m.col_new()}</th>
+							<th scope="col">{m.col_gb()}</th>
+							<th scope="col">{m.col_tag()}</th>
+						</tr>
+					</thead>
+					<tbody>
+						{#each rows as row (row.group)}
+							{#if count(row.group)}
+								<tr>
+									<th scope="row">
+										<label>
+											<input
+												type="checkbox"
+												checked={!skipped.includes(row.group)}
+												onchange={() => (skipped = skipped.includes(row.group) ? skipped.filter((g) => g !== row.group) : [...skipped, row.group])}
+											/>
+											{row.name}
+										</label>
+									</th>
+									<td class="num end">{count(row.group)}</td>
+									<td class="num end">{countNew(row.group)}</td>
+									<td>{row.becomes}</td>
+									<td>{#if groupTags[row.group]}<span class="tag">{groupTags[row.group]}</span>{/if}</td>
+								</tr>
+							{/if}
+						{/each}
+					</tbody>
+				</table>
 			</div>
-		{/each}
-		<div class="scroll">
-			<table>
-				<thead>
-					<tr>
-						<th scope="col">{m.col_ll()}</th>
-						<th scope="col" class="end">{m.col_records()}</th>
-						<th scope="col" class="end">{m.col_new()}</th>
-						<th scope="col">{m.col_gb()}</th>
-						<th scope="col">{m.col_tag()}</th>
-					</tr>
-				</thead>
-				<tbody>
-					{#each rows as row (row.group)}
-						{#if count(row.group)}
-							<tr>
-								<th scope="row">
-									<label>
-										<input
-											type="checkbox"
-											checked={!skipped.includes(row.group)}
-											onchange={() => (skipped = skipped.includes(row.group) ? skipped.filter((g) => g !== row.group) : [...skipped, row.group])}
-										/>
-										{row.name}
-									</label>
-								</th>
-								<td class="num end">{count(row.group)}</td>
-								<td class="num end">{countNew(row.group)}</td>
-								<td>{row.becomes}</td>
-								<td>{#if groupTags[row.group]}<span class="tag">{groupTags[row.group]}</span>{/if}</td>
-							</tr>
-						{/if}
-					{/each}
-				</tbody>
-			</table>
+			<ul class="muted notes">
+				{#if unusable}<li>{m.note_skipped({ count: unusable })}</li>{/if}
+				{#if byMileage}<li>{m.note_mileage({ count: byMileage })}</li>{/if}
+				<li>{m.note_keep()}</li>
+				{#if count('reminder')}<li>{m.note_reminders()}</li>{/if}
+				<li>{m.note_left()}</li>
+				<li>{m.note_safe()}</li>
+			</ul>
+			<div class="actions">
+				<button type="button" class="button" onclick={() => goTo(1)}>{m.back()}</button>
+				<button type="button" class="button primary" aria-disabled={busy} disabled={!fresh.length} onclick={run}>{fresh.length ? m.import_button({ count: fresh.length }) : m.import_nothing()}</button>
+			</div>
 		</div>
-		<ul class="muted notes">
-			{#if unusable}<li>{m.note_skipped({ count: unusable })}</li>{/if}
-			{#if byMileage}<li>{m.note_mileage({ count: byMileage })}</li>{/if}
-			<li>{m.note_keep()}</li>
-			{#if count('reminder')}<li>{m.note_reminders()}</li>{/if}
-			<li>{m.note_left()}</li>
-			<li>{m.note_safe()}</li>
-		</ul>
-		<div class="actions">
-			<button type="button" class="button" onclick={() => (step = 1)}>{m.back()}</button>
-			<button type="button" class="button primary" disabled={busy || !fresh.length} onclick={run}>{fresh.length ? m.import_button({ count: fresh.length }) : m.import_nothing()}</button>
+	{:else}
+		<div class="card done">
+			<span class="ok"><Icon name="check" size={26} /></span>
+			<h2 class="display">{m.imported({ count: imported })}</h2>
+			<p class="muted">{m.imported_text()}</p>
+			<a class="button primary" href="/">{m.to_overview()}</a>
 		</div>
-	</div>
-{:else}
-	<div class="card done">
-		<span class="ok"><Icon name="check" size={26} /></span>
-		<h2 class="display">{m.imported({ count: imported })}</h2>
-		<p class="muted">{m.imported_text()}</p>
-		<a class="button primary" href="/">{m.to_overview()}</a>
-	</div>
-{/if}
+	{/if}
+</div>
 
 <style>
 	.steps {

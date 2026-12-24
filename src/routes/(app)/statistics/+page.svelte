@@ -68,21 +68,23 @@
 	</div>
 	{#if view === 'month'}
 		<div class="year">
-			<button type="button" class="icon-button" aria-label={m.previous_year()} disabled={year <= stats.firstYear} onclick={() => (chosenYear = year - 1)}><Icon name="left" /></button>
+			<button type="button" class="icon-button" aria-label={m.previous_year()} aria-disabled={year <= stats.firstYear} onclick={() => (chosenYear = year - 1)}><Icon name="left" /></button>
 			<span class="num" aria-live="polite">{year}</span>
-			<button type="button" class="icon-button" aria-label={m.next_year()} disabled={year >= stats.lastYear} onclick={() => (chosenYear = year + 1)}><Icon name="chev" /></button>
+			<button type="button" class="icon-button" aria-label={m.next_year()} aria-disabled={year >= stats.lastYear} onclick={() => (chosenYear = year + 1)}><Icon name="chev" /></button>
 		</div>
 	{/if}
 	<div class="types" role="group" aria-label={m.cost_types()}>
 		{#each types as t (t.type)}
-			<button type="button" aria-pressed={t.on} onclick={() => toggle(t.type)}><i style:background={t.color}></i>{t.name}</button>
+			<button type="button" aria-pressed={t.on} aria-disabled={t.on && visible.length === 1} onclick={() => toggle(t.type)}><i style:background={t.color}></i>{t.name}</button>
 		{/each}
 	</div>
 	<button type="button" class="button table-toggle" onclick={() => (table = !table)}><Icon name={table ? 'chart' : 'table'} size={18} />{table ? m.show_charts() : m.show_table()}</button>
 </div>
 
 {#if table}
-	<div class="card scroll">
+	<!-- Focusable, so the arrow keys can scroll it -->
+	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+	<div class="card scroll" role="region" aria-label={m.nav_statistics()} tabindex="0">
 		<table>
 			<thead>
 				<tr>
@@ -118,6 +120,7 @@
 				<p class="caption muted">{costText}</p>
 			</div>
 			<ColumnChart
+				label={m.costs()}
 				height={wide.current ? 240 : 190}
 				ticks={axisTicks(0, Math.max(...periods.map(sumOf), 1000), 4)}
 				tickLabel={axisMoney}
@@ -136,6 +139,7 @@
 				<p class="caption muted">{per(`${number(kmSum / Math.max(active.length, 1))} km`)}</p>
 			</div>
 			<ColumnChart
+				label={m.distance()}
 				height={160}
 				ticks={axisTicks(0, Math.max(...periods.map((p) => p.km), 100), 3)}
 				tickLabel={(v) => number(v)}
@@ -148,6 +152,7 @@
 				<p class="caption muted">{m.consumption_hint()}</p>
 			</div>
 			<LineChart
+				label={m.consumption()}
 				height={160}
 				ticks={consumptionTicks}
 				tickLabel={(v) => number(v, 1)}

@@ -72,7 +72,7 @@
 				<span class="big">{app.lastReading ? number(app.lastReading.odometer!) : '–'} <small>km</small></span>
 				<span class="muted">{app.lastReading ? m.read_on({ when: relativeDay(app.lastReading.date) }) : m.no_reading()}</span>
 			</div>
-			<button type="button" class="button narrow" onclick={() => openPanel({ name: 'entry', type: 'odometer' })}>{m.update()}</button>
+			<button type="button" class="button narrow" aria-label={m.update_reading()} onclick={() => openPanel({ name: 'entry', type: 'odometer' })}>{m.update()}</button>
 		</div>
 		<DistanceStrip {months} />
 		<div class="foot wide">

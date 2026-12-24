@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { app } from '#lib/client/app.svelte.ts';
+	import { focusInvalid } from '#lib/client/form.ts';
 	import { clock, intervalNames, number, sentence, shortDate, weekdayDate } from '#lib/client/format.ts';
 	import { INTERVALS, addMonths, endOfMonth, isMonthEnd, monthEndAnchor, today, type Interval } from '#lib/domain/dates.ts';
 	import { newId } from '#lib/domain/ids.ts';
@@ -24,18 +25,20 @@
 
 	const errors = $derived({
 		title: action === 'none' && !title.trim() ? m.error_title() : '',
-		date: /^\d{4}-\d{2}-\d{2}$/.test(date) && /^\d{2}:\d{2}/.test(time) ? '' : m.error_date()
+		date: /^\d{4}-\d{2}-\d{2}$/.test(date) ? '' : m.error_date(),
+		time: /^\d{2}:\d{2}/.test(time) ? '' : m.error_time()
 	});
+	const whenError = $derived([errors.date, errors.time].filter(Boolean).join(' '));
 	const monthly = $derived(interval !== 'once' && interval !== 'yearly');
 	const day = $derived(
-		errors.date || !monthly ? '' : isMonthEnd(date) ? m.last_day() : Number(date.slice(8)) > 28 ? m.shorter_months() : ''
+		whenError || !monthly ? '' : isMonthEnd(date) ? m.last_day() : Number(date.slice(8)) > 28 ? m.shorter_months() : ''
 	);
 	const last = $derived(app.lastReading);
 
 	async function save(event: SubmitEvent) {
 		event.preventDefault();
 		submitted = true;
-		if (Object.values(errors).some(Boolean) || !app.vehicle) return;
+		if (Object.values(errors).some(Boolean) || !app.vehicle) return focusInvalid(event.currentTarget as HTMLFormElement);
 		const moved = !original || date !== original.next || (original.interval ?? 'once') !== interval;
 		const data: ReminderData = {
 			vehicleId: original?.vehicleId ?? app.vehicle.id,
@@ -80,8 +83,8 @@
 	{#if action === 'none'}
 		<div>
 			<label class="label" for="title">{m.remind_to()}</label>
-			<input id="title" class="field" maxlength="200" placeholder={m.remind_to_hint()} bind:value={title} aria-invalid={submitted && !!errors.title} />
-			{#if submitted && errors.title}<p class="error">{errors.title}</p>{/if}
+			<input id="title" class="field" maxlength="200" placeholder={m.remind_to_hint()} bind:value={title} aria-required="true" aria-invalid={submitted && !!errors.title} aria-describedby={submitted && errors.title ? 'title-error' : undefined} />
+			{#if submitted && errors.title}<p id="title-error" class="error">{errors.title}</p>{/if}
 		</div>
 	{/if}
 	<div class="repeat">
@@ -97,17 +100,17 @@
 		<div class="row">
 			<div class="wide">
 				<label class="label" for="date">{interval === 'once' ? m.date() : m.next_date()}</label>
-				<input id="date" class="field" type="date" bind:value={date} aria-invalid={submitted && !!errors.date} />
+				<input id="date" class="field" type="date" bind:value={date} aria-required="true" aria-invalid={submitted && !!errors.date} aria-describedby="when" />
 			</div>
 			<div>
 				<label class="label" for="time">{m.time()}</label>
-				<input id="time" class="field" type="time" bind:value={time} aria-invalid={submitted && !!errors.date} />
+				<input id="time" class="field" type="time" bind:value={time} aria-required="true" aria-invalid={submitted && !!errors.time} aria-describedby="when" />
 			</div>
 		</div>
-		{#if errors.date}
-			{#if submitted}<p class="error">{errors.date}</p>{/if}
+		{#if whenError}
+			{#if submitted}<p id="when" class="error">{whenError}</p>{/if}
 		{:else}
-			<p class="caption muted hint">
+			<p id="when" class="caption muted hint">
 				{sentence(m.reminder_when({ date: weekdayDate(date), time: clock(time.slice(0, 5)) }))}
 				{day}
 			</p>
@@ -117,7 +120,7 @@
 		<span id="push-label"><span class="strong">{m.push_notification()}</span><br /><span class="caption muted">{m.push_hint()}</span></span>
 		<Switch labelledby="push-label" checked={push} onchange={(v) => (push = v)} />
 	</div>
-	{#if push && !errors.date}
+	{#if push && !whenError}
 		<div class="preview" aria-hidden="true">
 			<div class="notification">
 				<span class="app"><Logo size={24} /></span>

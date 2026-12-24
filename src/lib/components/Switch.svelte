@@ -56,4 +56,22 @@
 	button:disabled {
 		opacity: 0.5;
 	}
+	@media (forced-colors: active) {
+		button {
+			outline: 1px solid ButtonBorder;
+		}
+		button:focus-visible {
+			outline: 2px solid Highlight;
+		}
+		button::before {
+			background: ButtonText;
+		}
+		button[aria-checked='true'] {
+			forced-color-adjust: none;
+			background: Highlight;
+		}
+		button[aria-checked='true']::before {
+			background: HighlightText;
+		}
+	}
 </style>

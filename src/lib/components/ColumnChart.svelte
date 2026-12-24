@@ -10,23 +10,32 @@
 </script>
 
 <script lang="ts">
+	import { arrowKeys } from '#lib/client/arrow-keys.ts';
 	import { labelStep } from '#lib/domain/stats.ts';
+	import { m } from '#lib/paraglide/messages.js';
 
 	let {
+		label,
 		columns,
 		ticks,
 		tickLabel,
 		height
-	}: { columns: Column[]; ticks: number[]; tickLabel: (value: number) => string; height: number } = $props();
+	}: { label: string; columns: Column[]; ticks: number[]; tickLabel: (value: number) => string; height: number } = $props();
 
 	let active = $state<string | null>(null);
+	let visited = $state<string | null>(null);
+	/** Where the Tab key stops: the last value that was looked at, or else the newest. */
+	const stop = $derived(columns.some((x) => x.key === visited) ? visited : columns.at(-1)?.key);
 	let width = $state(0);
 	const step = $derived(labelStep(columns.map((c) => c.label), width));
 	const top = $derived(ticks[ticks.length - 1]);
 	const share = (value: number) => `${(value / top) * 100}%`;
 </script>
 
-<div class="chart" style:--height="{height}px">
+<!-- A value that covers something can be put away without moving the mouse -->
+<svelte:window onkeydown={(e) => e.key === 'Escape' && (active = null)} />
+
+<div class="chart" role="toolbar" aria-label={label} style:--height="{height}px">
 	<div class="axis num" aria-hidden="true">
 		{#each ticks as tick (tick)}<span style:bottom={share(tick)}>{tickLabel(tick)}</span>{/each}
 	</div>
@@ -39,11 +48,13 @@
 					class={{ faded: active && active !== column.key }}
 					onmouseenter={() => (active = column.key)}
 					onmouseleave={() => (active = null)}
-					onfocus={() => (active = column.key)}
+					tabindex={stop === column.key ? 0 : -1}
+					onkeydown={arrowKeys}
+					onfocus={() => (active = visited = column.key)}
 					onblur={() => (active = null)}
 					onclick={() => (active = column.key)}
 				>
-					<span class="visually-hidden">{column.title}: {column.parts.map((p) => `${p.name} ${p.text}`).join(', ')}</span>
+					<span class="visually-hidden">{column.title}: {column.parts.map((p) => `${p.name} ${p.text}`).join(', ')}{column.total && column.parts.length > 1 ? `, ${m.total()} ${column.total}` : ''}</span>
 					<span class="stack">
 						{#each column.parts.filter((p) => p.value > 0).reverse() as part (part.name)}
 							<i style:height={share(part.value)} style:--color={part.color}></i>
@@ -154,7 +165,7 @@
 	.tip {
 		position: absolute;
 		z-index: 2;
-		bottom: calc(100% - 34px);
+		bottom: 100%;
 		left: 0;
 		display: flex;
 		flex-direction: column;
@@ -169,6 +180,12 @@
 		line-height: 18px;
 		white-space: nowrap;
 		pointer-events: none;
+	}
+	/* The mouse can move onto it, for reading with a magnifier. A finger still reaches what is below */
+	@media (hover: hover) {
+		.tip {
+			pointer-events: auto;
+		}
 	}
 	.tip.right {
 		left: auto;
@@ -193,5 +210,14 @@
 	}
 	.total {
 		font-weight: 600;
+	}
+	@media (forced-colors: active) {
+		.line {
+			background: GrayText;
+			outline: 0;
+		}
+		.tip {
+			border: 1px solid CanvasText;
+		}
 	}
 </style>

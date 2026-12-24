@@ -1,22 +1,31 @@
 <script lang="ts">
+	import { arrowKeys } from '#lib/client/arrow-keys.ts';
 	import { monthLetter, monthYear, number } from '#lib/client/format.ts';
 	import type { Period } from '#lib/domain/stats.ts';
 	import { m } from '#lib/paraglide/messages.js';
 
 	let { months }: { months: Period[] } = $props();
 	let active = $state<string | null>(null);
+	let visited = $state<string | null>(null);
+	/** Where the Tab key stops: the last value that was looked at, or else the newest. */
+	const stop = $derived(months.some((x) => x.key === visited) ? visited : months.at(-1)?.key);
 	const top = $derived(Math.max(...months.map((p) => p.km), 1));
 	const bars = $derived(months.map((p) => ({ ...p, title: monthYear(`${p.key}-15`), letter: monthLetter(`${p.key}-15`), text: `${number(p.km)} km` })));
 </script>
 
-<div class="strip" role="group" aria-label={m.km_per_month()}>
+<!-- A value that covers something can be put away without moving the mouse -->
+<svelte:window onkeydown={(e) => e.key === 'Escape' && (active = null)} />
+
+<div class="strip" role="toolbar" aria-label={m.km_per_month()}>
 	{#each bars as { key, km, title, letter, text }, i (key)}
 		<button
 			type="button"
 			class={{ current: i === months.length - 1, faded: active && active !== key }}
 			onmouseenter={() => (active = key)}
 			onmouseleave={() => (active = null)}
-			onfocus={() => (active = key)}
+			tabindex={stop === key ? 0 : -1}
+			onkeydown={arrowKeys}
+			onfocus={() => (active = visited = key)}
 			onblur={() => (active = null)}
 			onclick={() => (active = key)}
 		>
@@ -89,11 +98,31 @@
 		white-space: nowrap;
 		pointer-events: none;
 	}
+	/* The mouse can move onto it, for reading with a magnifier. A finger still reaches what is below */
+	@media (hover: hover) {
+		.tip {
+			pointer-events: auto;
+		}
+	}
+	/* Bridges the gap on the way from the bar */
+	.tip::after {
+		content: '';
+		position: absolute;
+		inset: 100% 0 -6px;
+	}
 	.tip.right {
 		left: auto;
 		right: 0;
 	}
 	.tip strong {
 		font-weight: 600;
+	}
+	@media (forced-colors: active) {
+		.current i {
+			background: Highlight;
+		}
+		.tip {
+			border: 1px solid CanvasText;
+		}
 	}
 </style>

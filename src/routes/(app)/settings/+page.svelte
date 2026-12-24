@@ -37,7 +37,7 @@
 	<section>
 		<div class="text"><h2 class="subheading">{m.language()}</h2><p class="muted">{m.language_text()}</p></div>
 		<div class="choice">
-			<Segmented label={m.language()} value={chosenLocale ?? 'system'} onchange={(v) => chooseLocale(v === 'system' ? null : v)} options={[{ value: 'system' as const, label: m.system() }, { value: 'de' as const, label: 'Deutsch' }, { value: 'en' as const, label: 'English' }]} />
+			<Segmented label={m.language()} value={chosenLocale ?? 'system'} onchange={(v) => chooseLocale(v === 'system' ? null : v)} options={[{ value: 'system' as const, label: m.system() }, { value: 'de' as const, label: 'Deutsch', lang: 'de' }, { value: 'en' as const, label: 'English', lang: 'en' }]} />
 		</div>
 	</section>
 	<section>

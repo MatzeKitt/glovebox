@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { app } from '#lib/client/app.svelte.ts';
+	import { focusInvalid } from '#lib/client/form.ts';
 	import { intervalNames, mediumDate, plain } from '#lib/client/format.ts';
 	import { suggestedTags } from '#lib/client/tags.ts';
 	import { INTERVALS } from '#lib/domain/dates.ts';
@@ -32,7 +33,7 @@
 		event.preventDefault();
 		tagInput.commit();
 		submitted = true;
-		if (Object.values(errors).some(Boolean)) return;
+		if (Object.values(errors).some(Boolean)) return focusInvalid(event.currentTarget as HTMLFormElement);
 		const moved = next !== original.next || interval !== original.interval;
 		const data = {
 			...original,
@@ -59,19 +60,19 @@
 <form onsubmit={save} novalidate>
 	<div>
 		<label class="label" for="title">{m.what_for()}</label>
-		<input id="title" class="field" maxlength="200" bind:value={title} aria-invalid={submitted && !!errors.title} />
-		{#if submitted && errors.title}<p class="error">{errors.title}</p>{/if}
+		<input id="title" class="field" maxlength="200" bind:value={title} aria-required="true" aria-invalid={submitted && !!errors.title} aria-describedby={submitted && errors.title ? 'title-error' : undefined} />
+		{#if submitted && errors.title}<p id="title-error" class="error">{errors.title}</p>{/if}
 	</div>
 	<div class="row">
 		<div>
 			<label class="label" for="cost">{m.cost()} (€)</label>
-			<input id="cost" class="field num" inputmode="decimal" bind:value={cost} aria-invalid={submitted && !!errors.cost} />
-			{#if submitted && errors.cost}<p class="error">{errors.cost}</p>{/if}
+			<input id="cost" class="field num" inputmode="decimal" bind:value={cost} aria-required="true" aria-invalid={submitted && !!errors.cost} aria-describedby={submitted && errors.cost ? 'cost-error' : undefined} />
+			{#if submitted && errors.cost}<p id="cost-error" class="error">{errors.cost}</p>{/if}
 		</div>
 		<div>
 			<label class="label" for="next">{m.next_date()}</label>
-			<input id="next" class="field" type="date" bind:value={next} aria-invalid={submitted && !!errors.next} />
-			{#if submitted && errors.next}<p class="error">{errors.next}</p>{/if}
+			<input id="next" class="field" type="date" bind:value={next} aria-required="true" aria-invalid={submitted && !!errors.next} aria-describedby={submitted && errors.next ? 'next-error' : undefined} />
+			{#if submitted && errors.next}<p id="next-error" class="error">{errors.next}</p>{/if}
 		</div>
 	</div>
 	<div class="repeat">

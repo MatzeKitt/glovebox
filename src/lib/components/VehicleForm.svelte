@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { app } from '#lib/client/app.svelte.ts';
+	import { focusInvalid } from '#lib/client/form.ts';
 	import type { Write } from '#lib/client/repo.ts';
 	import { endOfMonth, monthEndAnchor, today } from '#lib/domain/dates.ts';
 	import { newId } from '#lib/domain/ids.ts';
@@ -19,7 +20,7 @@
 	async function save(event: SubmitEvent) {
 		event.preventDefault();
 		submitted = true;
-		if (!name.trim()) return;
+		if (!name.trim()) return focusInvalid(event.currentTarget as HTMLFormElement);
 		const id = original?.id ?? newId();
 		const writes: Write[] = [{ kind: 'vehicle', id, data: { name: name.trim(), plate: plate.trim().toUpperCase() } }];
 		if (!original && remind) {
@@ -64,8 +65,8 @@
 <form onsubmit={save} novalidate>
 	<div>
 		<label class="label" for="vehicle-name">{m.vehicle_name()}</label>
-		<input id="vehicle-name" class="field" maxlength="80" autocomplete="off" placeholder={m.vehicle_name_hint()} bind:value={name} aria-invalid={submitted && !name.trim()} />
-		{#if submitted && !name.trim()}<p class="error">{m.error_title()}</p>{/if}
+		<input id="vehicle-name" class="field" maxlength="80" autocomplete="off" placeholder={m.vehicle_name_hint()} bind:value={name} aria-required="true" aria-invalid={submitted && !name.trim()} aria-describedby={submitted && !name.trim() ? 'vehicle-name-error' : undefined} />
+		{#if submitted && !name.trim()}<p id="vehicle-name-error" class="error">{m.error_title()}</p>{/if}
 	</div>
 	<div>
 		<label class="label" for="vehicle-plate">{m.vehicle_plate()}</label>

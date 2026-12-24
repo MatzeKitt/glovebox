@@ -16,9 +16,9 @@
 	--on-primary: #ffffff;
 	--inverse: #111111;
 	--inverse-fg: #fafafa;
-	--bar: #cfcfcf;
+	--bar: #949494;
 	--fuel: #2a6fdb;
-	--service: #d9730d;
+	--service: #d1700d;
 	--cost: #7a5af0;
 	--ok: #206b38;
 	--ok-soft: #ebfaed;
@@ -46,7 +46,7 @@
 	--on-primary: #000000;
 	--inverse: #1f1f1f;
 	--inverse-fg: #ededed;
-	--bar: #4a4a4a;
+	--bar: #5e5e5e;
 	--fuel: #4c8bf0;
 	--service: #d9822b;
 	--cost: #9a7bf5;
@@ -70,6 +70,8 @@
 html {
 	-webkit-text-size-adjust: 100%;
 	text-size-adjust: 100%;
+	/* Keeps what has the focus out from under the bar at the top of the phone layout */
+	scroll-padding-top: 80px;
 	background: var(--canvas);
 }
 
@@ -126,6 +128,10 @@ svg {
 	outline: 2px solid var(--fg);
 	outline-offset: 2px;
 }
+/* Only focused by the app, to tell a screen reader where it went on */
+[tabindex='-1']:focus {
+	outline: none;
+}
 
 .display {
 	font: 400 24px/32px var(--display);
@@ -175,7 +181,8 @@ svg {
 	box-shadow: none;
 }
 .button.danger:hover { background: var(--danger-soft); }
-.button:disabled { opacity: 0.5; }
+.button:disabled,
+.button[aria-disabled='true'] { opacity: 0.5; }
 
 .icon-button {
 	display: inline-flex;
@@ -187,7 +194,7 @@ svg {
 	border-radius: 12px;
 }
 .icon-button:hover { background: var(--fill); }
-.icon-button:disabled { opacity: 0.3; background: none; }
+.icon-button[aria-disabled='true'] { opacity: 0.3; background: none; cursor: default; }
 
 .field {
 	display: block;
@@ -221,7 +228,7 @@ textarea.field {
 	resize: vertical;
 }
 .field[aria-invalid='true'] { border-color: var(--danger); }
-.field::placeholder { color: var(--muted); opacity: 0.75; }
+.field::placeholder { color: var(--muted); opacity: 1; }
 
 .label {
 	display: block;
@@ -256,5 +263,32 @@ textarea.field {
 	*, *::before, *::after {
 		animation: none !important;
 		transition: none !important;
+	}
+}
+
+/* High contrast mode drops backgrounds and shadows, so borders and system colors have to say the same */
+@media (forced-colors: active) {
+	.button,
+	.icon-button,
+	button[aria-pressed] {
+		border: 1px solid ButtonBorder;
+	}
+	button:disabled,
+	button[aria-disabled='true'] {
+		border-color: GrayText;
+		color: GrayText;
+		opacity: 1 !important;
+	}
+	[aria-pressed='true'],
+	[aria-current='page'],
+	[aria-current='step'] {
+		forced-color-adjust: none;
+		background: Highlight !important;
+		color: HighlightText !important;
+	}
+	/* Bars, dots, and the squares that explain them */
+	i {
+		forced-color-adjust: none;
+		outline: 1px solid CanvasText;
 	}
 }

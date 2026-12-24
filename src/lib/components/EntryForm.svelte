@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { app } from '#lib/client/app.svelte.ts';
+	import { focusInvalid } from '#lib/client/form.ts';
 	import { entryTypeOptions, intervalNames, literUnit, mediumDate, money, number, plain, relativeDay } from '#lib/client/format.ts';
 	import { openPanel } from '#lib/client/panel.ts';
 	import type { Write } from '#lib/client/repo.ts';
@@ -51,6 +52,7 @@
 		return pricePaid === null ? 0 : fuelCost(ml, pricePaid);
 	});
 
+	/** Only put on the page after a first try to save: even a hidden text would be read out with its field. */
 	const errors = $derived({
 		date: /^\d{4}-\d{2}-\d{2}$/.test(date) ? '' : m.error_date(),
 		// Only an odometer reading needs the kilometers
@@ -116,8 +118,7 @@
 		tagInput?.commit();
 		submitted = true;
 		if (!valid || saving) {
-			const form = event.currentTarget as HTMLFormElement;
-			requestAnimationFrame(() => form.querySelector<HTMLElement>('[aria-invalid=true]')?.focus());
+			focusInvalid(event.currentTarget as HTMLFormElement);
 			return;
 		}
 		saving = true;
@@ -206,10 +207,11 @@
 				maxlength="200"
 				placeholder={type === 'cost' ? m.what_for_hint() : m.what_done_hint()}
 				bind:value={title}
+				aria-required="true"
 				aria-invalid={submitted && !!errors.title}
 				aria-describedby="title-error"
 			/>
-			<p id="title-error" class="error" hidden={!submitted || !errors.title}>{errors.title}</p>
+			<p id="title-error" class="error" hidden={!submitted || !errors.title}>{submitted ? errors.title : ''}</p>
 		</div>
 	{/if}
 
@@ -217,12 +219,12 @@
 		<div>
 			<label class="label" for="date">{m.date()}</label>
 			<input id="date" class="field" type="date" required bind:value={date} aria-invalid={submitted && !!errors.date} aria-describedby="date-error" />
-			<p id="date-error" class="error" hidden={!submitted || !errors.date}>{errors.date}</p>
+			<p id="date-error" class="error" hidden={!submitted || !errors.date}>{submitted ? errors.date : ''}</p>
 		</div>
 		{#if type !== 'cost'}
 			<div>
 				<label class="label" for="odometer">{m.odometer()}</label>
-				<div class="unit" data-unit="km">
+				<div class="unit">
 					<!-- svelte-ignore a11y_autofocus -->
 					<input
 						id="odometer"
@@ -235,19 +237,22 @@
 							if (km !== null) odometer = number(km);
 						}}
 						aria-invalid={submitted && !!errors.odometer}
-						aria-describedby="odometer-error odometer-doubt"
+						aria-required={type === 'odometer'}
+						aria-describedby="odometer-unit odometer-error odometer-doubt"
 					/>
+					<span id="odometer-unit">km</span>
 				</div>
-				<p id="odometer-error" class="error" hidden={!submitted || !errors.odometer}>{errors.odometer}</p>
+				<p id="odometer-error" class="error" hidden={!submitted || !errors.odometer}>{submitted ? errors.odometer : ''}</p>
 			</div>
 		{/if}
 		{#if type === 'service' || type === 'cost'}
 			<div>
 				<label class="label" for="cost">{m.cost()}</label>
-				<div class="unit" data-unit="€">
-					<input id="cost" class="field num" inputmode="decimal" autocomplete="off" bind:value={cost} aria-invalid={submitted && !!errors.cost} aria-describedby="cost-error" />
+				<div class="unit">
+					<input id="cost" class="field num" inputmode="decimal" autocomplete="off" bind:value={cost} aria-invalid={submitted && !!errors.cost} aria-required="true" aria-describedby="cost-unit cost-error" />
+					<span id="cost-unit">€</span>
 				</div>
-				<p id="cost-error" class="error" hidden={!submitted || !errors.cost}>{errors.cost}</p>
+				<p id="cost-error" class="error" hidden={!submitted || !errors.cost}>{submitted ? errors.cost : ''}</p>
 			</div>
 		{/if}
 	</div>
@@ -258,17 +263,19 @@
 		<div class="row">
 			<div>
 				<label class="label" for="fuel">{m.liters()}</label>
-				<div class="unit" data-unit={literUnit}>
-					<input id="fuel" class="field num" inputmode="decimal" autocomplete="off" bind:value={fuel} aria-invalid={submitted && !!errors.fuel} aria-describedby="fuel-error" />
+				<div class="unit">
+					<input id="fuel" class="field num" inputmode="decimal" autocomplete="off" bind:value={fuel} aria-invalid={submitted && !!errors.fuel} aria-required="true" aria-describedby="fuel-unit fuel-error" />
+					<span id="fuel-unit">{literUnit}</span>
 				</div>
-				<p id="fuel-error" class="error" hidden={!submitted || !errors.fuel}>{errors.fuel}</p>
+				<p id="fuel-error" class="error" hidden={!submitted || !errors.fuel}>{submitted ? errors.fuel : ''}</p>
 			</div>
 			<div>
 				<label class="label" for="price">{m.price_per_liter()}</label>
-				<div class="unit" data-unit="€">
-					<input id="price" class="field num" inputmode="decimal" autocomplete="off" bind:value={price} aria-invalid={submitted && !!errors.price} aria-describedby="price-error" />
+				<div class="unit">
+					<input id="price" class="field num" inputmode="decimal" autocomplete="off" bind:value={price} aria-invalid={submitted && !!errors.price} aria-required="true" aria-describedby="price-unit price-error" />
+					<span id="price-unit">€</span>
 				</div>
-				<p id="price-error" class="error" hidden={!submitted || !errors.price}>{errors.price}</p>
+				<p id="price-error" class="error" hidden={!submitted || !errors.price}>{submitted ? errors.price : ''}</p>
 			</div>
 		</div>
 		<div class="result">
@@ -347,8 +354,7 @@
 	.unit {
 		position: relative;
 	}
-	.unit::after {
-		content: attr(data-unit);
+	.unit span {
 		position: absolute;
 		right: 14px;
 		top: 13px;
