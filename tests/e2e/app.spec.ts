@@ -243,6 +243,17 @@ test('a push message shows a notification, and its link opens the right form', a
 	const page = await signIn(context);
 	await addVehicle(page);
 	await offlineReady(page);
+	// Chromium sometimes leaves a notification out of getNotifications(), so this records what is shown
+	const worker = context.serviceWorkers()[0];
+	await worker.evaluate(() => {
+		const scope = self as unknown as { registration: ServiceWorkerRegistration; shown: unknown[] };
+		const show = scope.registration.showNotification.bind(scope.registration);
+		scope.shown = [];
+		scope.registration.showNotification = async (title, options) => {
+			await show(title, options);
+			scope.shown.push([title, options?.data.url]);
+		};
+	});
 	const cdp = await context.newCDPSession(page);
 	const registration = new Promise<string>((resolve) =>
 		cdp.on('ServiceWorker.workerRegistrationUpdated', (e) => e.registrations[0] && resolve(e.registrations[0].registrationId))
@@ -254,7 +265,7 @@ test('a push message shows a notification, and its link opens the right form', a
 		data: JSON.stringify({ title: 'What does the odometer say?', body: 'Tap', url: '/?add=odometer', tag: 'x' })
 	});
 	await expect
-		.poll(() => page.evaluate(async () => (await (await navigator.serviceWorker.ready).getNotifications()).map((n) => [n.title, n.data.url])))
+		.poll(() => worker.evaluate(() => (self as unknown as { shown: unknown[] }).shown))
 		.toEqual([['What does the odometer say?', '/?add=odometer']]);
 	await page.goto('/?add=odometer');
 	await expect(panel(page).getByLabel('Odometer', { exact: true })).toBeVisible();
