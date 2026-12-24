@@ -169,4 +169,13 @@
 	.tip strong {
 		font-weight: 600;
 	}
+	@media (forced-colors: active) {
+		.line {
+			background: GrayText;
+			outline: 0;
+		}
+		.tip {
+			border: 1px solid CanvasText;
+		}
+	}
 </style>

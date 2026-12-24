@@ -67,6 +67,11 @@
 	.raised {
 		bottom: 96px;
 	}
+	@media (forced-colors: active) {
+		.toast {
+			border: 1px solid CanvasText;
+		}
+	}
 
 	@media (max-width: 899px) {
 		.toast {

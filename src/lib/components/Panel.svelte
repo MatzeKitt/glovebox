@@ -129,6 +129,12 @@
 		}
 	}
 
+	@media (forced-colors: active) {
+		.content {
+			border: 1px solid CanvasText;
+		}
+	}
+
 	@media (prefers-reduced-motion: no-preference) {
 		dialog::backdrop {
 			animation: fade 0.2s;

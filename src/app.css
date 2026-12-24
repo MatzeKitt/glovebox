@@ -265,3 +265,30 @@ textarea.field {
 		transition: none !important;
 	}
 }
+
+/* High contrast mode drops backgrounds and shadows, so borders and system colors have to say the same */
+@media (forced-colors: active) {
+	.button,
+	.icon-button,
+	button[aria-pressed] {
+		border: 1px solid ButtonBorder;
+	}
+	button:disabled,
+	button[aria-disabled='true'] {
+		border-color: GrayText;
+		color: GrayText;
+		opacity: 1 !important;
+	}
+	[aria-pressed='true'],
+	[aria-current='page'],
+	[aria-current='step'] {
+		forced-color-adjust: none;
+		background: Highlight !important;
+		color: HighlightText !important;
+	}
+	/* Bars, dots, and the squares that explain them */
+	i {
+		forced-color-adjust: none;
+		outline: 1px solid CanvasText;
+	}
+}

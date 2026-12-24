@@ -117,4 +117,12 @@
 	.tip strong {
 		font-weight: 600;
 	}
+	@media (forced-colors: active) {
+		.current i {
+			background: Highlight;
+		}
+		.tip {
+			border: 1px solid CanvasText;
+		}
+	}
 </style>

@@ -173,6 +173,12 @@
 		background: var(--primary);
 		color: var(--on-primary);
 	}
+	@media (forced-colors: active) {
+		.add,
+		.offline {
+			border: 1px solid ButtonBorder;
+		}
+	}
 	.menu {
 		box-shadow: inset 0 0 0 1px var(--border);
 	}

@@ -420,6 +420,20 @@ test('the log says what a search leaves over, and goes on at the first older ent
 	await expect(status).toHaveText(/^No entries match/);
 });
 
+test('high contrast mode still shows what is selected and switched on', async ({ context }) => {
+	const page = await signIn(context);
+	await addVehicle(page);
+	await page.emulateMedia({ forcedColors: 'active' });
+	await page.goto('/reminders');
+	await page.getByRole('button', { name: 'Add reminder' }).click();
+	const background = (name: string, role: 'button' | 'switch' = 'button') =>
+		panel(page).getByRole(role, { name, exact: role === 'button' }).evaluate((e) => getComputedStyle(e).backgroundColor);
+	expect(await background('Monthly')).not.toBe(await background('Yearly'));
+	const on = await background('Push notification', 'switch');
+	await panel(page).getByRole('switch').click();
+	await expect.poll(() => background('Push notification', 'switch')).not.toBe(on);
+});
+
 test('the overview can show the whole year', async ({ context }) => {
 	const page = await signIn(context);
 	await importSample(page);
