@@ -1,12 +1,15 @@
 <script lang="ts">
+	import { arrowKeys } from '#lib/client/arrow-keys.ts';
 	import { labelStep } from '#lib/domain/stats.ts';
 
 	let {
+		label,
 		points,
 		ticks,
 		tickLabel,
 		height
 	}: {
+		label: string;
 		points: { key: string; label: string; title: string; value: number | null; text: string }[];
 		ticks: number[];
 		tickLabel: (value: number) => string;
@@ -14,6 +17,9 @@
 	} = $props();
 
 	let active = $state<string | null>(null);
+	let visited = $state<string | null>(null);
+	/** Where the Tab key stops: the last value that was looked at, or else the newest. */
+	const stop = $derived(points.some((x) => x.key === visited) ? visited : points.at(-1)?.key);
 	let width = $state(0);
 	const step = $derived(labelStep(points.map((p) => p.label), width));
 	const low = $derived(ticks[0]);
@@ -25,7 +31,10 @@
 	);
 </script>
 
-<div class="chart" style:--height="{height}px">
+<!-- A value that covers something can be put away without moving the mouse -->
+<svelte:window onkeydown={(e) => e.key === 'Escape' && (active = null)} />
+
+<div class="chart" role="toolbar" aria-label={label} style:--height="{height}px">
 	<div class="axis num" aria-hidden="true">
 		{#each ticks as tick (tick)}<span style:bottom="{y(tick)}%">{tickLabel(tick)}</span>{/each}
 	</div>
@@ -40,7 +49,9 @@
 					type="button"
 					onmouseenter={() => (active = point.key)}
 					onmouseleave={() => (active = null)}
-					onfocus={() => (active = point.key)}
+					tabindex={stop === point.key ? 0 : -1}
+					onkeydown={arrowKeys}
+					onfocus={() => (active = visited = point.key)}
 					onblur={() => (active = null)}
 					onclick={() => (active = point.key)}
 				>
@@ -131,7 +142,7 @@
 	.tip {
 		position: absolute;
 		z-index: 2;
-		bottom: calc(100% - 20px);
+		bottom: 100%;
 		left: 0;
 		display: flex;
 		flex-direction: column;
@@ -144,6 +155,12 @@
 		line-height: 18px;
 		white-space: nowrap;
 		pointer-events: none;
+	}
+	/* The mouse can move onto it, for reading with a magnifier. A finger still reaches what is below */
+	@media (hover: hover) {
+		.tip {
+			pointer-events: auto;
+		}
 	}
 	.tip.right {
 		left: auto;

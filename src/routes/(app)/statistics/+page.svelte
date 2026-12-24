@@ -120,6 +120,7 @@
 				<p class="caption muted">{costText}</p>
 			</div>
 			<ColumnChart
+				label={m.costs()}
 				height={wide.current ? 240 : 190}
 				ticks={axisTicks(0, Math.max(...periods.map(sumOf), 1000), 4)}
 				tickLabel={axisMoney}
@@ -138,6 +139,7 @@
 				<p class="caption muted">{per(`${number(kmSum / Math.max(active.length, 1))} km`)}</p>
 			</div>
 			<ColumnChart
+				label={m.distance()}
 				height={160}
 				ticks={axisTicks(0, Math.max(...periods.map((p) => p.km), 100), 3)}
 				tickLabel={(v) => number(v)}
@@ -150,6 +152,7 @@
 				<p class="caption muted">{m.consumption_hint()}</p>
 			</div>
 			<LineChart
+				label={m.consumption()}
 				height={160}
 				ticks={consumptionTicks}
 				tickLabel={(v) => number(v, 1)}

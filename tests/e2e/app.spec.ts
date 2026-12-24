@@ -307,6 +307,38 @@ test('the distance bars show their value', async ({ context }) => {
 	expect(text).toContain((await page.locator('.tip .num').textContent())!);
 });
 
+test('a chart is one stop for the Tab key, and its value can be hovered', async ({ context }) => {
+	const page = await signIn(context);
+	await importSample(page);
+	await page.goto('/statistics');
+	for (const [name, next] of [['Costs', 'Distance'], ['Distance', 'Fuel consumption']]) {
+		const bars = page.getByRole('toolbar', { name }).getByRole('button');
+		await bars.last().focus();
+		await page.keyboard.press('ArrowLeft');
+		await expect(bars.nth(10)).toBeFocused();
+		await expect(page.locator('.tip')).toContainText('November 2026');
+		await page.keyboard.press('Home');
+		await expect(bars.first()).toBeFocused();
+		await page.keyboard.press('Tab');
+		await expect(page.getByRole('toolbar', { name: next }).getByRole('button').last()).toBeFocused();
+		await page.keyboard.press('Shift+Tab');
+		await expect(bars.first()).toBeFocused();
+	}
+	if (isPhone(page)) return;
+	await page.evaluate(() => (document.activeElement as HTMLElement).blur());
+	for (const path of ['/statistics', '/']) {
+		await page.goto(path);
+		const bars = page.getByRole('toolbar').first().getByRole('button');
+		await bars.nth(3).hover();
+		const from = (await bars.nth(3).boundingBox())!;
+		const tip = (await page.locator('.tip').boundingBox())!;
+		await page.mouse.move(from.x + from.width / 2, tip.y + 8, { steps: 25 });
+		await expect(page.locator('.tip')).toContainText('April 2026');
+		await page.keyboard.press('Escape');
+		await expect(page.locator('.tip')).toBeHidden();
+	}
+});
+
 test('language and theme are remembered', async ({ context }) => {
 	const page = await signIn(context);
 	await addVehicle(page);
