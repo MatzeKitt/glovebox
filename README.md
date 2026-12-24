@@ -18,7 +18,7 @@ HTTPS is not optional: browsers only allow offline use and push notifications on
 Pushing a version tag builds an image for x86 and ARM64 with GitHub Actions and publishes it to the GitHub registry:
 
 ```sh
-git tag v0.1.0 && git push origin v0.1.0
+git tag v0.2.0 && git push origin v0.2.0
 ```
 
 On your server, replace `build: .` in `compose.yaml` with `image: ghcr.io/matzekitt/glovebox:latest`. It then only needs `compose.yaml` and `.env`.
