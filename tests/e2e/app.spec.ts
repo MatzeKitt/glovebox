@@ -322,6 +322,7 @@ test('language and theme are remembered', async ({ context }) => {
 
 test('the focus returns to where it was when a panel closes', async ({ context }) => {
 	const page = await signIn(context);
+	await expect(page).toHaveTitle('Welcome to Glovebox');
 	await addVehicle(page);
 	await addButton(page).press('Enter');
 	await expect(panel(page)).toBeVisible();

@@ -276,7 +276,7 @@
 	"push_test": "Testbenachrichtigung senden",
 	"push_test_sent": "Testbenachrichtigung gesendet",
 	"push_failed": "Das hat nicht geklappt. Bitte versuch es gleich noch einmal.",
-	"push_remove": "Push auf {name} ausschalten",
+	"push_on_device": "Push auf {name}",
 	"push_odometer_title": "Was sagt der Kilometerstand?",
 	"push_odometer_body": "{vehicle} hatte am {date} {km} km. Tippe, um den neuen Stand einzutragen.",
 	"push_odometer_body_first": "Tippe, um den Stand für {vehicle} einzutragen.",

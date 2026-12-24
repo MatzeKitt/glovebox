@@ -75,7 +75,7 @@
 	{/if}
 	<div class="types" role="group" aria-label={m.cost_types()}>
 		{#each types as t (t.type)}
-			<button type="button" aria-pressed={t.on} onclick={() => toggle(t.type)}><i style:background={t.color}></i>{t.name}</button>
+			<button type="button" aria-pressed={t.on} aria-disabled={t.on && visible.length === 1} onclick={() => toggle(t.type)}><i style:background={t.color}></i>{t.name}</button>
 		{/each}
 	</div>
 	<button type="button" class="button table-toggle" onclick={() => (table = !table)}><Icon name={table ? 'chart' : 'table'} size={18} />{table ? m.show_charts() : m.show_table()}</button>

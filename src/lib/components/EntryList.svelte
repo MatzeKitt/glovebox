@@ -17,6 +17,7 @@
 		<li>
 			<button type="button" onclick={() => openPanel({ name: 'entry', id: entry.id })}>
 				<TypeIcon type={entry.type} />
+				{#if entry.title}<span class="visually-hidden">{entryTitle({ title: '', type: entry.type })}: </span>{/if}
 				<span class="main">
 					<span class="strong title">{entryTitle(entry)}</span>
 					<span class="caption muted title">{sentence(details(entry))}</span>

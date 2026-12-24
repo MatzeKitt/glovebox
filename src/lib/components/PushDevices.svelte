@@ -66,7 +66,7 @@
 		<div class="device">
 			<span class="muted"><Icon name={/iPhone|iPad|Android/.test(device.name) ? 'phone' : 'laptop'} /></span>
 			<span class="text strong">{device.name}</span>
-			<Switch label={m.push_remove({ name: device.name })} checked disabled={app.offline} onchange={() => run(() => removeDevice(device))} />
+			<Switch label={m.push_on_device({ name: device.name })} checked disabled={app.offline} onchange={() => run(() => removeDevice(device))} />
 		</div>
 	{/each}
 	{#if devices.length}

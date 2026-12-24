@@ -99,6 +99,7 @@
 						<th scope="row">
 							<span class="entry">
 								<TypeIcon type={e.type} />
+								{#if e.title}<span class="visually-hidden">{entryTitle({ title: '', type: e.type })}: </span>{/if}
 								<span class="text">
 									<button type="button" class="strong" onclick={() => openPanel({ name: 'entry', id: e.id })}>{entryTitle(e)}</button>
 									{#each e.tags.slice(0, 3) as tag (tag)}<span class="tag">{tag}</span>{/each}

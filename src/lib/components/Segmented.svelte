@@ -4,12 +4,12 @@
 		options,
 		value,
 		onchange
-	}: { label: string; options: { value: T; label: string }[]; value: T; onchange: (value: T) => void } = $props();
+	}: { label: string; options: { value: T; label: string; lang?: string }[]; value: T; onchange: (value: T) => void } = $props();
 </script>
 
 <div class="segmented" role="group" aria-label={label}>
 	{#each options as option (option.value)}
-		<button type="button" aria-pressed={option.value === value} onclick={() => onchange(option.value)}>
+		<button type="button" lang={option.lang} aria-pressed={option.value === value} onclick={() => onchange(option.value)}>
 			{option.label}
 		</button>
 	{/each}

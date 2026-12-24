@@ -36,7 +36,7 @@
 						<button type="button" class="row" onclick={() => openPanel({ name: 'reminder', id: r.id })}>
 							<span class={{ muted: !r.push }}><Icon name="bell" /></span>
 							<span class="text">
-								<span class="strong">{r.title}</span>
+								<span id="reminder-{r.id}" class="strong">{r.title}</span>
 								<span class="caption muted">{[mediumDate(r.next!), r.interval ? intervalLower[r.interval]() : '', r.push ? '' : m.in_app_only()].filter(Boolean).join(', ')}</span>
 							</span>
 							{#if !due(r)}<span class="caption muted nowrap">{untilDay(r.next!)}</span>{/if}
@@ -45,11 +45,11 @@
 							{#if r.action === 'odometer'}
 								<button type="button" class="button" onclick={() => openPanel({ name: 'entry', type: 'odometer' })}>{m.update_reading()}</button>
 							{:else}
-								<button type="button" class="button" onclick={() => done(r)}><Icon name="check" size={18} />{m.done()}</button>
+								<button type="button" class="button" aria-describedby="reminder-{r.id}" onclick={() => done(r)}><Icon name="check" size={18} />{m.done()}</button>
 							{/if}
+							<p class="due caption">{sentence(untilDay(r.next!))}</p>
 						{/if}
 					</li>
-					{#if due(r)}<li class="due caption">{sentence(untilDay(r.next!))}</li>{/if}
 				{/each}
 			</ul>
 		{:else}
@@ -93,8 +93,9 @@
 	}
 	li {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
-		gap: 8px;
+		gap: 0 8px;
 	}
 	.row {
 		flex: 1;
@@ -119,6 +120,7 @@
 		color: var(--cost);
 	}
 	.due {
+		flex-basis: 100%;
 		padding: 0 10px 8px 44px;
 		color: var(--warn);
 		font-weight: 500;

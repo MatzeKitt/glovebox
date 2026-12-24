@@ -3,6 +3,7 @@
 	import VehicleForm from './VehicleForm.svelte';
 </script>
 
+<svelte:head><title>{m.welcome()}</title></svelte:head>
 <div>
 	<h1 class="display">{m.welcome()}</h1>
 	<p class="muted">{m.welcome_text()}</p>
