@@ -1,3 +1,8 @@
+<script module lang="ts">
+	/** Outlives the panel, because one panel can take the place of another. */
+	let opener: HTMLElement | null = null;
+</script>
+
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { m } from '#lib/paraglide/messages.js';
@@ -13,8 +18,15 @@
 	let dialog: HTMLDialogElement;
 
 	$effect(() => {
+		const from = document.activeElement;
+		if (from instanceof HTMLElement && from !== document.body && !from.closest('dialog')) opener = from;
 		dialog.showModal();
-		return () => dialog.close();
+		return () => {
+			dialog.close();
+			// The browser only gives the focus back if the dialog is still on the page, which it isn't anymore
+			const target = opener?.isConnected && opener.checkVisibility() ? opener : document.getElementById('content');
+			target?.focus({ preventScroll: true });
+		};
 	});
 </script>
 

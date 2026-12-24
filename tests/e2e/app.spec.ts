@@ -319,6 +319,25 @@ test('language and theme are remembered', async ({ context }) => {
 	await expect(page.getByText('0,00 €').filter({ visible: true }).first()).toBeVisible();
 });
 
+test('the focus returns to where it was when a panel closes', async ({ context }) => {
+	const page = await signIn(context);
+	await addVehicle(page);
+	await addButton(page).press('Enter');
+	await expect(panel(page)).toBeVisible();
+	await page.keyboard.press('Escape');
+	await expect(panel(page)).toBeHidden();
+	await expect(addButton(page)).toBeFocused();
+	if (!isPhone(page)) return;
+	// Also when one panel took the place of another
+	const menu = page.getByRole('button', { name: 'Open menu' });
+	await menu.press('Enter');
+	await panel(page).getByRole('button', { name: /^Switch vehicle/ }).press('Enter');
+	await expect(page.getByRole('heading', { name: 'Vehicles' })).toBeVisible();
+	await page.keyboard.press('Escape');
+	await expect(panel(page)).toBeHidden();
+	await expect(menu).toBeFocused();
+});
+
 test('the overview can show the whole year', async ({ context }) => {
 	const page = await signIn(context);
 	await importSample(page);
