@@ -68,9 +68,9 @@
 	</div>
 	{#if view === 'month'}
 		<div class="year">
-			<button type="button" class="icon-button" aria-label={m.previous_year()} disabled={year <= stats.firstYear} onclick={() => (chosenYear = year - 1)}><Icon name="left" /></button>
+			<button type="button" class="icon-button" aria-label={m.previous_year()} aria-disabled={year <= stats.firstYear} onclick={() => (chosenYear = year - 1)}><Icon name="left" /></button>
 			<span class="num" aria-live="polite">{year}</span>
-			<button type="button" class="icon-button" aria-label={m.next_year()} disabled={year >= stats.lastYear} onclick={() => (chosenYear = year + 1)}><Icon name="chev" /></button>
+			<button type="button" class="icon-button" aria-label={m.next_year()} aria-disabled={year >= stats.lastYear} onclick={() => (chosenYear = year + 1)}><Icon name="chev" /></button>
 		</div>
 	{/if}
 	<div class="types" role="group" aria-label={m.cost_types()}>

@@ -126,6 +126,10 @@ svg {
 	outline: 2px solid var(--fg);
 	outline-offset: 2px;
 }
+/* Only focused by the app, to tell a screen reader where it went on */
+[tabindex='-1']:focus {
+	outline: none;
+}
 
 .display {
 	font: 400 24px/32px var(--display);
@@ -175,7 +179,8 @@ svg {
 	box-shadow: none;
 }
 .button.danger:hover { background: var(--danger-soft); }
-.button:disabled { opacity: 0.5; }
+.button:disabled,
+.button[aria-disabled='true'] { opacity: 0.5; }
 
 .icon-button {
 	display: inline-flex;
@@ -187,7 +192,7 @@ svg {
 	border-radius: 12px;
 }
 .icon-button:hover { background: var(--fill); }
-.icon-button:disabled { opacity: 0.3; background: none; }
+.icon-button[aria-disabled='true'] { opacity: 0.3; background: none; cursor: default; }
 
 .field {
 	display: block;

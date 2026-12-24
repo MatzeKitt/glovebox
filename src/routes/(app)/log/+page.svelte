@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { tick } from 'svelte';
 	import { MediaQuery } from 'svelte/reactivity';
 	import { app } from '#lib/client/app.svelte.ts';
 	import { difference, entryTitle, intervalLower, liters, mediumDate, money, monthYear, number, typeNames } from '#lib/client/format.ts';
@@ -16,6 +17,7 @@
 	let type = $state<EntryType | 'all'>('all');
 	let query = $state('');
 	let limit = $state(STEP);
+	let list = $state<HTMLElement>();
 
 	const filters = [{ value: 'all' as const, label: m.type_all() }, ...(['odometer', 'fuel', 'service', 'cost'] as const).map((value) => ({ value, label: typeNames[value]() }))];
 
@@ -39,6 +41,14 @@
 		return groups;
 	});
 	const sum = $derived(matches.reduce((a, e) => a + (e.cost ?? 0), 0));
+	/** Goes on with the first new entry. The button itself may be gone by then. */
+	async function showOlder() {
+		const first = limit;
+		limit += STEP;
+		await tick();
+		list?.querySelectorAll<HTMLElement>('tbody button, li > button')[first]?.focus();
+	}
+
 	const intervals = $derived(new Map(app.recurring.map((r) => [r.id, intervalLower[r.interval]()])));
 </script>
 
@@ -71,58 +81,60 @@
 	</div>
 </div>
 
-{#if !matches.length}
-	<p class="empty muted">{app.log.length ? m.no_match() : m.no_entries()}</p>
-{:else if wide.current}
-	<table>
-		<thead>
-			<tr>
-				<th scope="col">{m.col_entry()}</th>
-				<th scope="col">{m.date()}</th>
-				<th scope="col" class="end">{m.odometer()}</th>
-				<th scope="col" class="end">{m.col_fuel()}</th>
-				<th scope="col" class="end">{m.cost()}</th>
-			</tr>
-		</thead>
-		<tbody>
-			{#each shown as e (e.id)}
+<div bind:this={list}>
+	{#if !matches.length}
+		<p class="empty muted">{app.log.length ? m.no_match() : m.no_entries()}</p>
+	{:else if wide.current}
+		<table>
+			<thead>
 				<tr>
-					<th scope="row">
-						<span class="entry">
-							<TypeIcon type={e.type} />
-							<span class="text">
-								<button type="button" class="strong" onclick={() => openPanel({ name: 'entry', id: e.id })}>{entryTitle(e)}</button>
-								{#each e.tags.slice(0, 3) as tag (tag)}<span class="tag">{tag}</span>{/each}
-								{#if e.recurringId && intervals.has(e.recurringId)}<span class="caption muted repeat"><Icon name="repeat" size={15} />{intervals.get(e.recurringId)}</span>{/if}
-							</span>
-						</span>
-					</th>
-					<td class="muted nowrap">{mediumDate(e.date)}</td>
-					<td class="num end nowrap">
-						{e.odometer ? `${number(e.odometer)} km` : ''}
-						{#if app.distances.has(e.id)}<span class="caption muted difference">{difference(app.distances.get(e.id)!)}</span>{/if}
-					</td>
-					<td class="num end nowrap">{e.fuel ? liters(e.fuel) : ''}</td>
-					<td class="num end strong nowrap">{e.cost !== null ? money(e.cost) : ''}</td>
+					<th scope="col">{m.col_entry()}</th>
+					<th scope="col">{m.date()}</th>
+					<th scope="col" class="end">{m.odometer()}</th>
+					<th scope="col" class="end">{m.col_fuel()}</th>
+					<th scope="col" class="end">{m.cost()}</th>
 				</tr>
+			</thead>
+			<tbody>
+				{#each shown as e (e.id)}
+					<tr>
+						<th scope="row">
+							<span class="entry">
+								<TypeIcon type={e.type} />
+								<span class="text">
+									<button type="button" class="strong" onclick={() => openPanel({ name: 'entry', id: e.id })}>{entryTitle(e)}</button>
+									{#each e.tags.slice(0, 3) as tag (tag)}<span class="tag">{tag}</span>{/each}
+									{#if e.recurringId && intervals.has(e.recurringId)}<span class="caption muted repeat"><Icon name="repeat" size={15} />{intervals.get(e.recurringId)}</span>{/if}
+								</span>
+							</span>
+						</th>
+						<td class="muted nowrap">{mediumDate(e.date)}</td>
+						<td class="num end nowrap">
+							{e.odometer ? `${number(e.odometer)} km` : ''}
+							{#if app.distances.has(e.id)}<span class="caption muted difference">{difference(app.distances.get(e.id)!)}</span>{/if}
+						</td>
+						<td class="num end nowrap">{e.fuel ? liters(e.fuel) : ''}</td>
+						<td class="num end strong nowrap">{e.cost !== null ? money(e.cost) : ''}</td>
+					</tr>
+				{/each}
+			</tbody>
+		</table>
+	{:else}
+		<div class="months">
+			{#each months as g (g.key)}
+				<section>
+					<div class="month"><h2>{monthYear(`${g.key}-15`)}</h2><span class="caption muted num">{money(g.sum)}</span></div>
+					<EntryList entries={g.entries} />
+				</section>
 			{/each}
-		</tbody>
-	</table>
-{:else}
-	<div class="months">
-		{#each months as g (g.key)}
-			<section>
-				<div class="month"><h2>{monthYear(`${g.key}-15`)}</h2><span class="caption muted num">{money(g.sum)}</span></div>
-				<EntryList entries={g.entries} />
-			</section>
-		{/each}
-	</div>
-{/if}
+		</div>
+	{/if}
+</div>
 
 {#if matches.length}
 	<div class="foot">
 		<p class="caption muted">{m.log_summary({ count: matches.length, amount: money(sum) })}</p>
-		{#if matches.length > limit}<button type="button" class="button" onclick={() => (limit += STEP)}>{m.show_older()}</button>{/if}
+		{#if matches.length > limit}<button type="button" class="button" onclick={showOlder}>{m.show_older()}</button>{/if}
 	</div>
 {/if}
 

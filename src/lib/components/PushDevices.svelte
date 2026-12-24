@@ -25,6 +25,7 @@
 	}
 
 	async function run(action: () => Promise<unknown>) {
+		if (busy) return;
 		busy = true;
 		try {
 			await action();
@@ -54,7 +55,7 @@
 		<div class="device">
 			<span class="muted"><Icon name={/iPhone|iPad|Android/.test(deviceName()) ? 'phone' : 'laptop'} /></span>
 			<span class="text" id="this-device"><span class="strong">{m.this_device()}</span><span class="caption muted">{mine ? m.push_on() : m.push_off()}</span></span>
-			<Switch labelledby="this-device" checked={!!mine} disabled={busy || blocked || !publicKey || app.offline} onchange={toggleThis} />
+			<Switch labelledby="this-device" checked={!!mine} disabled={blocked || !publicKey || app.offline} onchange={toggleThis} />
 		</div>
 		{#if blocked}<p class="hint">{m.push_blocked()}</p>{:else if app.offline}<p class="caption muted">{m.push_offline()}</p>{/if}
 	{/if}
@@ -62,14 +63,15 @@
 		<div class="device">
 			<span class="muted"><Icon name={/iPhone|iPad|Android/.test(device.name) ? 'phone' : 'laptop'} /></span>
 			<span class="text strong">{device.name}</span>
-			<Switch label={m.push_remove({ name: device.name })} checked disabled={busy || app.offline} onchange={() => run(() => removeDevice(device))} />
+			<Switch label={m.push_remove({ name: device.name })} checked disabled={app.offline} onchange={() => run(() => removeDevice(device))} />
 		</div>
 	{/each}
 	{#if devices.length}
 		<button
 			type="button"
 			class="button"
-			disabled={busy || app.offline}
+			disabled={app.offline}
+			aria-disabled={busy}
 			onclick={() =>
 				run(async () => {
 					await app.request('/api/push/test', { method: 'POST' });

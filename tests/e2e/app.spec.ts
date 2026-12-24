@@ -211,6 +211,7 @@ test('import from the LubeLogger server, twice', async ({ context }) => {
 	await page.getByLabel('LubeLogger address').fill('http://localhost:9101');
 	await page.getByLabel('API key').fill('secret');
 	await page.getByRole('button', { name: 'Check what is there' }).click();
+	await expect(page.getByRole('group', { name: 'Review' })).toBeFocused();
 	await expect(page.getByLabel(/Import into/)).toHaveValue('ll-vehicle-1');
 	await expect(page.getByRole('button', { name: 'Nothing new to import' })).toBeDisabled();
 });
