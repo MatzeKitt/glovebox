@@ -11,6 +11,12 @@ const icons = [
 	{ file: 'apple-touch-icon', size: 180, scale: 0.64, radius: 0 }
 ];
 
+// The light set is not used by the app
+const themes = [
+	{ suffix: '', background: '#0a0a0a', color: '#ffffff' },
+	{ suffix: '-light', background: '#ffffff', color: '#0a0a0a' }
+];
+
 const browser = await chromium.launch();
 const page = await browser.newPage();
 const shoot = async (file, size, html) => {
@@ -18,8 +24,10 @@ const shoot = async (file, size, html) => {
 	await page.setContent(`<body style="margin:0;background:transparent">${html}</body>`);
 	await page.screenshot({ path: `static/icons/${file}.png`, omitBackground: true });
 };
-for (const { file, size, scale, radius } of icons) {
-	await shoot(file, size, `<div style="width:${size}px;height:${size}px;display:grid;place-items:center;background:#0a0a0a;border-radius:${size * radius}px">${logo(size, size * scale, '#ffffff', '#0a0a0a')}</div>`);
+for (const { suffix, background, color } of themes) {
+	for (const { file, size, scale, radius } of icons) {
+		await shoot(file + suffix, size, `<div style="width:${size}px;height:${size}px;display:grid;place-items:center;background:${background};border-radius:${size * radius}px">${logo(size, size * scale, color, background)}</div>`);
+	}
 }
 // Android only uses the outline of the badge, so the latch has to be a real hole
 await shoot('badge', 96, `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 24 24"><mask id="m"><rect width="24" height="24" fill="#fff"/><path d="M5.5 11.5h13" stroke="#000" stroke-width="1.8" stroke-linecap="round"/><rect x="10" y="10" width="4" height="5" rx="1.5" fill="#000"/></mask><rect x="2" y="4" width="20" height="16" rx="5" fill="#fff" mask="url(#m)"/></svg>`);
