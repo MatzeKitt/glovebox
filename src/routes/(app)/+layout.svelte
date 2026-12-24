@@ -14,6 +14,7 @@
 	import ReminderForm from '#lib/components/ReminderForm.svelte';
 	import SyncPanel from '#lib/components/SyncPanel.svelte';
 	import SyncStatus from '#lib/components/SyncStatus.svelte';
+	import Toast from '#lib/components/Toast.svelte';
 	import VehicleForm from '#lib/components/VehicleForm.svelte';
 	import VehicleList from '#lib/components/VehicleList.svelte';
 	import Welcome from '#lib/components/Welcome.svelte';
@@ -120,16 +121,7 @@
 	</Panel>
 {/if}
 
-<div class="toasts" role="status">
-	{#if app.toast}
-		{#key app.toast.id}
-			<div class="toast">
-				<span>{app.toast.text}</span>
-				<button type="button" onclick={() => (app.toast?.undo ? app.toast.undo() : (app.toast = null))}>{app.toast.undo ? m.undo() : m.ok()}</button>
-			</div>
-		{/key}
-	{/if}
-</div>
+<Toast />
 
 <style>
 	.skip {
@@ -212,47 +204,6 @@
 		margin-top: auto;
 		padding-top: 12px;
 	}
-	.toasts {
-		position: fixed;
-		z-index: 10;
-		inset: auto 16px max(24px, env(safe-area-inset-bottom));
-		display: flex;
-		justify-content: center;
-		pointer-events: none;
-	}
-	.toast {
-		pointer-events: auto;
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 12px;
-		min-height: 52px;
-		padding: 6px 8px 6px 18px;
-		border-radius: 16px;
-		background: var(--inverse);
-		color: var(--inverse-fg);
-		box-shadow: var(--shadow);
-		font-size: 14px;
-		line-height: 20px;
-	}
-	.toast button {
-		flex: none;
-		min-height: 40px;
-		padding: 0 12px;
-		border-radius: 10px;
-		font-weight: 600;
-	}
-	.toast button:focus-visible {
-		outline-color: var(--inverse-fg);
-	}
-
-	@media (max-width: 899px) {
-		.toast {
-			width: 100%;
-			max-width: 480px;
-		}
-	}
-
 	@media (min-width: 900px) {
 		.shell {
 			display: grid;

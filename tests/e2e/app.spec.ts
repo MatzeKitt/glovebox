@@ -338,6 +338,22 @@ test('the focus returns to where it was when a panel closes', async ({ context }
 	await expect(menu).toBeFocused();
 });
 
+test('a problem while saving shows inside the open panel', async ({ context }) => {
+	const page = await signIn(context);
+	await addVehicle(page);
+	await addButton(page).click();
+	await panel(page).getByRole('button', { name: 'Odometer', exact: true }).click();
+	await panel(page).getByLabel('Odometer', { exact: true }).fill('100');
+	await page.evaluate(() => {
+		IDBObjectStore.prototype.put = () => { throw new Error('No storage left'); };
+	});
+	await panel(page).getByRole('button', { name: 'Save', exact: true }).click();
+	const status = panel(page).getByRole('status').filter({ hasText: 'could not be saved' });
+	await expect(status).toBeVisible();
+	await status.getByRole('button', { name: 'OK' }).click();
+	await expect(page.getByText('could not be saved')).toBeHidden();
+});
+
 test('the overview can show the whole year', async ({ context }) => {
 	const page = await signIn(context);
 	await importSample(page);

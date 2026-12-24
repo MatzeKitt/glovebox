@@ -7,6 +7,7 @@
 	import type { Snippet } from 'svelte';
 	import { m } from '#lib/paraglide/messages.js';
 	import Icon from './Icon.svelte';
+	import Toast from './Toast.svelte';
 
 	let {
 		title,
@@ -50,6 +51,7 @@
 		</header>
 		{@render children()}
 	</div>
+	<Toast inPanel />
 </dialog>
 
 <style>

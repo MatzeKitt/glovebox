@@ -31,7 +31,7 @@
 			await load();
 		} catch (error) {
 			console.error(error);
-			app.notify(m.push_failed());
+			app.notifyProblem(m.push_failed());
 		} finally {
 			busy = false;
 		}
