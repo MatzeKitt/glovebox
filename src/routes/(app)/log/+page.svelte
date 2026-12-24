@@ -295,7 +295,7 @@
 		.filters button[aria-pressed='true'] {
 			background: var(--raised);
 			color: var(--fg);
-			box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+			box-shadow: inset 0 0 0 1px var(--control);
 		}
 		:global(.dark) .filters button[aria-pressed='true'] {
 			background: #2b2b2b;

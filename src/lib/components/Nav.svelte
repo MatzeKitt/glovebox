@@ -84,5 +84,7 @@
 	}
 	a[aria-current] {
 		background: var(--selected);
+		/* The same outline as on every other selected option */
+		box-shadow: inset 0 0 0 1px var(--control);
 	}
 </style>
