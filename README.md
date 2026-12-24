@@ -62,3 +62,7 @@ npm run dev
 - **`src/service-worker`** keeps the app itself on the device and shows push notifications.
 - Every 30 seconds, the server adds recurring costs that are due and sends reminders, in the time zone of each person.
 - Texts are in `messages/en.json` and `messages/de.json`.
+
+## License
+
+[MIT](LICENSE)
