@@ -149,7 +149,8 @@
 		display: flex;
 		gap: 8px;
 		margin: 0 -20px;
-		padding: 2px 20px;
+		/* Room for the focus ring, which would be cut off */
+		padding: 4px 20px;
 		overflow-x: auto;
 		scrollbar-width: none;
 	}
