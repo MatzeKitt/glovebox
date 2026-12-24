@@ -293,6 +293,8 @@
 	"overview_period_text": "Der Zeitraum für Kosten und Strecke.",
 	"this_month": "Dieser Monat",
 	"this_year": "Dieses Jahr",
+	"new_entry_type": "Neue Einträge beginnen mit",
+	"new_entry_type_text": "Was „Eintrag hinzufügen“ zuerst öffnet.",
 	"import_title": "Aus LubeLogger importieren",
 	"import_text": "Bring deinen Verlauf mit. Du kannst den Import jederzeit wiederholen.",
 	"import_start": "Import starten",

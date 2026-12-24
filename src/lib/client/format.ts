@@ -70,5 +70,8 @@ export const intervalLower: Record<Interval, () => string> = {
 };
 
 export const typeNames = { odometer: m.type_odometer, fuel: m.type_fuel, service: m.type_service, cost: m.type_cost };
+/** For choosing the type of a new entry, with names short enough to stand side by side. */
+export const entryTypeOptions = () =>
+	(['odometer', 'fuel', 'service', 'cost'] as const).map((value) => ({ value, label: value === 'cost' ? m.type_cost_short() : typeNames[value]() }));
 const entryNames = { odometer: m.entry_odometer, fuel: m.entry_fuel, service: m.entry_service, cost: m.entry_cost };
 export const entryTitle = (e: Pick<Entry, 'title' | 'type'>) => e.title || entryNames[e.type]();

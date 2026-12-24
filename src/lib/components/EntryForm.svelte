@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { app } from '#lib/client/app.svelte.ts';
-	import { intervalNames, literUnit, mediumDate, money, number, plain, relativeDay, typeNames } from '#lib/client/format.ts';
+	import { entryTypeOptions, intervalNames, literUnit, mediumDate, money, number, plain, relativeDay } from '#lib/client/format.ts';
 	import { openPanel } from '#lib/client/panel.ts';
 	import type { Write } from '#lib/client/repo.ts';
 	import { suggestedTags } from '#lib/client/tags.ts';
@@ -15,7 +15,7 @@
 	import Switch from './Switch.svelte';
 	import TagInput from './TagInput.svelte';
 
-	let { entry, initialType = 'fuel', onclose }: { entry?: Entry; initialType?: EntryType; onclose: () => void } = $props();
+	let { entry, initialType, onclose }: { entry?: Entry; initialType: EntryType; onclose: () => void } = $props();
 
 	// The form works on a copy: a sync in the background must not change what is being typed
 	// svelte-ignore state_referenced_locally
@@ -177,10 +177,7 @@
 					type = v;
 					submitted = false;
 				}}
-				options={(['odometer', 'fuel', 'service', 'cost'] as const).map((value) => ({
-					value,
-					label: value === 'cost' ? m.type_cost_short() : typeNames[value]()
-				}))}
+				options={entryTypeOptions()}
 			/>
 		</div>
 	{/if}

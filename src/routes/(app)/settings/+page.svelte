@@ -1,7 +1,9 @@
 <script lang="ts">
 	import { OIDC_NAME } from '$app/env/public';
 	import { app } from '#lib/client/app.svelte.ts';
+	import { entryTypeOptions } from '#lib/client/format.ts';
 	import { chooseLocale, chosenLocale } from '#lib/client/locale.ts';
+	import { newEntry } from '#lib/client/new-entry.svelte.ts';
 	import { overview } from '#lib/client/overview.svelte.ts';
 	import { theme } from '#lib/client/theme.svelte.ts';
 	import Icon from '#lib/components/Icon.svelte';
@@ -50,6 +52,12 @@
 		</div>
 	</section>
 	<section>
+		<div class="text"><h2 class="subheading">{m.new_entry_type()}</h2><p class="muted">{m.new_entry_type_text()}</p></div>
+		<div class="choice types">
+			<Segmented label={m.new_entry_type()} value={newEntry.type} onchange={(v) => newEntry.set(v)} options={entryTypeOptions()} />
+		</div>
+	</section>
+	<section>
 		<div class="text"><h2 class="subheading">{m.import_title()}</h2><p class="muted">{m.import_text()}</p></div>
 		<a class="button" href="/settings/import"><Icon name="import" size={18} />{m.import_start()}</a>
 	</section>
@@ -78,11 +86,18 @@
 		flex: 1 1 280px;
 	}
 	.choice {
-		flex: 0 1 300px;
+		flex: 0 1 340px;
+	}
+	.types {
+		--segment-padding: 8px;
 	}
 	@media (max-width: 899px) {
 		.choice {
 			flex: 1 1 100%;
+		}
+		/* Keeps the long German names on one line */
+		.types {
+			--segment-padding: 4px;
 		}
 	}
 	@media (min-width: 900px) {

@@ -3,6 +3,7 @@
 	import { page, updated } from '$app/state';
 	import { onMount } from 'svelte';
 	import { app } from '#lib/client/app.svelte.ts';
+	import { newEntry } from '#lib/client/new-entry.svelte.ts';
 	import { closePanel, openPanel } from '#lib/client/panel.ts';
 	import EntryForm from '#lib/components/EntryForm.svelte';
 	import Icon from '#lib/components/Icon.svelte';
@@ -96,7 +97,7 @@
 
 {#if panel?.name === 'entry' && app.vehicle && (entry || !panel.id)}
 	<Panel title={entry ? m.edit_entry() : m.new_entry()} onclose={closePanel}>
-		{#key panel.id}<EntryForm {entry} initialType={(panel.type as EntryType) ?? 'fuel'} onclose={closePanel} />{/key}
+		{#key panel.id}<EntryForm {entry} initialType={(panel.type as EntryType) ?? newEntry.type} onclose={closePanel} />{/key}
 	</Panel>
 {:else if recurring}
 	<Panel title={m.edit_recurring()} onclose={closePanel}>{#key recurring.id}<RecurringForm {recurring} onclose={closePanel} />{/key}</Panel>

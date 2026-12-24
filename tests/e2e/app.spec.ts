@@ -317,6 +317,32 @@ test('the overview can show the whole year', async ({ context }) => {
 	await expect(page.getByRole('heading', { name: 'December so far' })).toBeVisible();
 });
 
+test('new entries start with the chosen type', async ({ context }) => {
+	const page = await signIn(context);
+	await addVehicle(page);
+	const startsWith = async (type: string) => {
+		await addButton(page).click();
+		await expect(panel(page).getByRole('button', { name: type, exact: true })).toHaveAttribute('aria-pressed', 'true');
+		await page.goBack();
+		await expect(panel(page)).toBeHidden();
+	};
+	await startsWith('Fuel');
+	await page.goto('/settings');
+	const choice = page.getByRole('group', { name: 'New entries start with' });
+	await expect(choice.getByRole('button', { name: 'Fuel' })).toHaveAttribute('aria-pressed', 'true');
+	await choice.getByRole('button', { name: 'Service' }).click();
+	await page.goto('/');
+	await startsWith('Service');
+	// A button for a certain type still opens that type
+	await page.getByRole('button', { name: /^Update( reading)?$/ }).filter({ visible: true }).click();
+	await expect(panel(page).getByRole('button', { name: 'Odometer', exact: true })).toHaveAttribute('aria-pressed', 'true');
+	await page.goBack();
+	await page.goto('/settings');
+	await choice.getByRole('button', { name: 'Fuel' }).click();
+	await page.goto('/');
+	await startsWith('Fuel');
+});
+
 test('an expired session keeps the data and asks to sign in again', async ({ context }) => {
 	const page = await signIn(context);
 	await addVehicle(page);

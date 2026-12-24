@@ -293,6 +293,8 @@
 	"overview_period_text": "The period that costs and distance cover.",
 	"this_month": "This month",
 	"this_year": "This year",
+	"new_entry_type": "New entries start with",
+	"new_entry_type_text": "What “Add entry” opens first.",
 	"import_title": "Import from LubeLogger",
 	"import_text": "Bring your history along. You can run it again at any time.",
 	"import_start": "Start import",
