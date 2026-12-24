@@ -21,7 +21,7 @@ Pushing a version tag builds an image for x86 and ARM64 with GitHub Actions and 
 git tag v0.1.0 && git push origin v0.1.0
 ```
 
-On your server, replace `build: .` in `compose.yaml` with `image: ghcr.io/<owner>/glovebox:latest`. It then only needs `compose.yaml` and `.env`. New images are private: sign in once with `docker login ghcr.io`, using a classic access token with `read:packages`.
+On your server, replace `build: .` in `compose.yaml` with `image: ghcr.io/matzekitt/glovebox:latest`. It then only needs `compose.yaml` and `.env`.
 
 ### On your phone
 
