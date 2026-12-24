@@ -158,6 +158,7 @@
 	"error_liters": "Gib ein, wie viel du getankt hast, beispielsweise {example}.",
 	"error_title": "Gib eine kurze Bezeichnung ein.",
 	"error_date": "Wähle ein Datum.",
+	"error_time": "Wähle eine Uhrzeit.",
 	"saved": "Gespeichert",
 	"saved_offline": "Auf diesem Gerät gespeichert. Wird synchronisiert, sobald du wieder online bist.",
 	"entry_deleted": "Eintrag gelöscht",

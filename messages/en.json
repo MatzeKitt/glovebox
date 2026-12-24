@@ -158,6 +158,7 @@
 	"error_liters": "Enter how much fuel you added, such as {example}.",
 	"error_title": "Enter a short name.",
 	"error_date": "Pick a date.",
+	"error_time": "Pick a time.",
 	"saved": "Saved",
 	"saved_offline": "Saved on this device. It syncs when you are back online.",
 	"entry_deleted": "Entry deleted",

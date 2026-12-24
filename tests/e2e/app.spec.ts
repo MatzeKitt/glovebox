@@ -354,6 +354,24 @@ test('a problem while saving shows inside the open panel', async ({ context }) =
 	await expect(page.getByText('could not be saved')).toBeHidden();
 });
 
+test('fields are described by their unit, and by an error only once there is one', async ({ context }) => {
+	const page = await signIn(context);
+	await addVehicle(page);
+	await addButton(page).click();
+	const fuel = panel(page).getByLabel('Fuel', { exact: true });
+	await expect(fuel).toHaveAccessibleDescription('L');
+	await panel(page).getByRole('button', { name: 'Save' }).click();
+	await expect(fuel).toHaveAccessibleDescription(/^L Enter how much fuel you added/);
+	await page.goto('/reminders');
+	await page.getByRole('button', { name: 'Add reminder' }).click();
+	await panel(page).getByRole('button', { name: 'Something else' }).click();
+	const title = panel(page).getByLabel('Remind me to');
+	await expect(title).toHaveAccessibleDescription('');
+	await panel(page).getByRole('button', { name: 'Save reminder' }).click();
+	await expect(title).toBeFocused();
+	await expect(title).toHaveAccessibleDescription('Enter a short name.');
+});
+
 test('the overview can show the whole year', async ({ context }) => {
 	const page = await signIn(context);
 	await importSample(page);
@@ -475,6 +493,11 @@ for (const scheme of ['light', 'dark'] as const) {
 		await check('entry form');
 		await panel(page).getByRole('button', { name: 'Other', exact: true }).click();
 		await check('cost form');
+		await page.goto('/reminders');
+		await page.getByRole('button', { name: 'Add reminder' }).click();
+		await panel(page).getByRole('button', { name: 'Something else' }).click();
+		await panel(page).getByRole('button', { name: 'Save reminder' }).click();
+		await check('reminder form with errors');
 		await context.close();
 	});
 }
