@@ -373,6 +373,20 @@ test('fields are described by their unit, and by an error only once there is one
 	await expect(title).toHaveAccessibleDescription('Enter a short name.');
 });
 
+test('the log says what a search leaves over, and goes on at the first older entry', async ({ context }) => {
+	const page = await signIn(context);
+	await importSample(page);
+	await page.goto('/log');
+	const status = page.getByRole('main').getByRole('status');
+	await expect(status).toHaveText(/^\d+ entries, €[\d,.]+ in total$/);
+	const entries = page.locator(isPhone(page) ? 'main li > button' : 'tbody button');
+	await expect(entries).toHaveCount(60);
+	await page.getByRole('button', { name: 'Show older entries' }).press('Enter');
+	await expect(entries.nth(60)).toBeFocused();
+	await page.getByRole('searchbox').fill('nothing like this');
+	await expect(status).toHaveText(/^No entries match/);
+});
+
 test('the overview can show the whole year', async ({ context }) => {
 	const page = await signIn(context);
 	await importSample(page);

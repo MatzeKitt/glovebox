@@ -82,9 +82,7 @@
 </div>
 
 <div bind:this={list}>
-	{#if !matches.length}
-		<p class="empty muted">{app.log.length ? m.no_match() : m.no_entries()}</p>
-	{:else if wide.current}
+	{#if wide.current && matches.length}
 		<table>
 			<thead>
 				<tr>
@@ -131,12 +129,13 @@
 	{/if}
 </div>
 
-{#if matches.length}
-	<div class="foot">
-		<p class="caption muted">{m.log_summary({ count: matches.length, amount: money(sum) })}</p>
-		{#if matches.length > limit}<button type="button" class="button" onclick={showOlder}>{m.show_older()}</button>{/if}
-	</div>
-{/if}
+<div class={['foot', { empty: !matches.length }]}>
+	<!-- Always here, so a screen reader hears what the search or the type leaves over -->
+	<p class={['muted', { caption: matches.length }]} role="status">
+		{matches.length ? m.log_summary({ count: matches.length, amount: money(sum) }) : app.log.length ? m.no_match() : m.no_entries()}
+	</p>
+	{#if matches.length > limit}<button type="button" class="button" onclick={showOlder}>{m.show_older()}</button>{/if}
+</div>
 
 <style>
 	.tools {
@@ -180,10 +179,6 @@
 		height: 44px;
 		padding-left: 42px;
 		color: var(--fg);
-	}
-	.empty {
-		padding: 48px 12px;
-		text-align: center;
 	}
 	.months {
 		display: flex;
@@ -309,5 +304,10 @@
 		.foot {
 			padding: 18px 12px;
 		}
+	}
+	.foot.empty {
+		justify-content: center;
+		padding: 48px 12px;
+		text-align: center;
 	}
 </style>

@@ -12,7 +12,8 @@
 	let endpoint = $state<string | null>(null);
 	let busy = $state(false);
 	let blocked = $state(support === 'ok' && Notification.permission === 'denied');
-	let testLabel = $state(m.push_test());
+	let tested = $state(false);
+	let message = $state('');
 
 	const mine = $derived(devices.find((d) => d.endpoint === endpoint));
 	const others = $derived(devices.filter((d) => d !== mine));
@@ -27,6 +28,7 @@
 	async function run(action: () => Promise<unknown>) {
 		if (busy) return;
 		busy = true;
+		message = '';
 		try {
 			await action();
 			await load();
@@ -44,6 +46,7 @@
 		run(async () => {
 			if (!on) return mine && removeDevice(mine);
 			blocked = !(await enablePush(publicKey)) && Notification.permission === 'denied';
+			if (blocked) message = m.push_blocked();
 		});
 </script>
 
@@ -75,12 +78,14 @@
 			onclick={() =>
 				run(async () => {
 					await app.request('/api/push/test', { method: 'POST' });
-					testLabel = m.push_test_sent();
+					tested = true;
+					message = m.push_test_sent();
 				})}
 		>
-			{testLabel}
+			{tested ? m.push_test_sent() : m.push_test()}
 		</button>
 	{/if}
+	<span class="visually-hidden" role="status">{message}</span>
 </section>
 
 <style>

@@ -82,7 +82,7 @@
 				<button type="button" class="add" aria-label={m.add_entry()} onclick={() => openPanel({ name: 'entry' })}><Icon name="plus" size={22} /></button>
 			{/if}
 			<button type="button" class="icon-button menu" aria-label={m.menu_open()} onclick={() => openPanel({ name: 'menu' })}><Icon name="menu" size={22} /></button>
-			{#if app.offline}<div class="offline" role="status"><Icon name="cloudoff" size={16} />{m.offline()}</div>{/if}
+			{#if app.offline}<div class="offline" aria-hidden="true"><Icon name="cloudoff" size={16} />{m.offline()}</div>{/if}
 		</header>
 		<main id="content" tabindex="-1">
 			{#if !app.ready || firstSync}
@@ -122,6 +122,7 @@
 {/if}
 
 <Toast />
+<p class="visually-hidden" role="status">{app.offline ? m.you_are_offline() : ''}</p>
 
 <style>
 	.skip {
