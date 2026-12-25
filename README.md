@@ -1,6 +1,24 @@
-# Glovebox
+<div align="center">
+	<picture>
+		<source media="(prefers-color-scheme: dark)" srcset="static/icons/icon-512-light.png">
+		<img src="static/icons/icon-512.png" alt="Glovebox logo" height="128" width="128">
+	</picture>
 
-Keeps track of your car: odometer, fuel, service, other costs, and reminders. Works completely offline as an installed app and syncs between your devices.
+<h1>Glovebox</h1>
+
+<p>Keeps track of your car: odometer, fuel, service, other costs, and reminders. Works completely offline as an installed app and syncs between your devices.</p>
+
+<p>
+	<picture>
+		<source media="(prefers-color-scheme: dark)" srcset=".github/assets/glovebox-overview-dark.png">
+		<img src=".github/assets/glovebox-overview.png" alt="Overview in Glovebox with the odometer reading, the distance and costs of the month, the latest entries, and what is coming up." height="400" width="604">
+	</picture>
+	<picture>
+		<source media="(prefers-color-scheme: dark)" srcset=".github/assets/glovebox-statistics-dark.png">
+		<img src=".github/assets/glovebox-statistics.png" alt="Statistics page on a phone, with the costs of each month by type and the distance driven." height="400" width="174">
+	</picture>
+</p>
+</div>
 
 ## Set up
 
