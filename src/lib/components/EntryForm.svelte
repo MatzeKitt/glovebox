@@ -279,7 +279,7 @@
 			</div>
 		</div>
 		<div class="result">
-			<span><span class="caption muted">{m.total()}</span><output class="amount">{money(fuelTotal)}</output></span>
+			<span><span class="caption muted">{m.total()}</span><output class="amount num">{money(fuelTotal)}</output></span>
 			<span class="end"><span class="caption muted">{m.since_full()}</span><output class="strong">{consumption}</output></span>
 		</div>
 		<div class="option">

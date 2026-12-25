@@ -116,8 +116,8 @@
 	<div class="charts">
 		<section class="card full">
 			<div class="head">
-				<div><h2 class="subheading">{m.costs()}</h2><p class="big">{money(costSum)}</p></div>
-				<p class="caption muted">{costText}</p>
+				<div><h2 class="subheading">{m.costs()}</h2><p class="big num">{money(costSum)}</p></div>
+				<p class="caption muted num">{costText}</p>
 			</div>
 			<ColumnChart
 				label={m.costs()}

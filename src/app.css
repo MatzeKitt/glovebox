@@ -1,4 +1,4 @@
-@import '@fontsource-variable/dm-sans/wght.css';
+@import '@fontsource-variable/figtree/wght.css';
 @import '@fontsource/young-serif/400.css';
 
 /* The interface has no color of its own. Color means fuel, service, other costs, or a state that needs attention. */
@@ -79,7 +79,7 @@ body {
 	margin: 0;
 	background: var(--canvas);
 	color: var(--fg);
-	font: 400 15px/22px 'DM Sans Variable', system-ui, sans-serif;
+	font: 400 15px/22px 'Figtree Variable', system-ui, sans-serif;
 	-webkit-font-smoothing: antialiased;
 	overflow-wrap: break-word;
 }

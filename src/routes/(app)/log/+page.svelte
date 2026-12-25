@@ -132,7 +132,7 @@
 
 <div class={['foot', { empty: !matches.length }]}>
 	<!-- Always here, so a screen reader hears what the search or the type leaves over -->
-	<p class={['muted', { caption: matches.length }]} role="status">
+	<p class={['muted num', { caption: matches.length }]} role="status">
 		{matches.length ? m.log_summary({ count: matches.length, amount: money(sum) }) : app.log.length ? m.no_match() : m.no_entries()}
 	</p>
 	{#if matches.length > limit}<button type="button" class="button" onclick={showOlder}>{m.show_older()}</button>{/if}

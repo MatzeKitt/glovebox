@@ -85,11 +85,11 @@
 		<div class="head">
 			<h2 class="subheading">{m.period_so_far({ period: periodName(current) })}</h2>
 			<a class="more wide" href="/statistics">{m.all_statistics()}</a>
-			<span class="caption muted narrow">{previousText}</span>
+			<span class="caption muted num narrow">{previousText}</span>
 		</div>
 		<div class="figure">
-			<span class="big">{money(total(current))}</span>
-			<span class="muted wide">{previousText}</span>
+			<span class="big num">{money(total(current))}</span>
+			<span class="muted num wide">{previousText}</span>
 		</div>
 		<div class="split" aria-hidden="true">
 			{#each parts as p (p.type)}{#if p.value > 0}<i style:flex-grow={p.value} style:background="var(--{p.type})"></i>{/if}{/each}

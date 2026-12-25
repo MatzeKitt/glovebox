@@ -22,7 +22,7 @@
 	},
 	"devDependencies": {
 		"@axe-core/playwright": "^4.14.1",
-		"@fontsource-variable/dm-sans": "^5.3.1",
+		"@fontsource-variable/figtree": "^5.3.1",
 		"@fontsource/young-serif": "^5.3.1",
 		"@inlang/paraglide-js": "^3.5.1",
 		"@inlang/plugin-message-format": "^4.6.4",
