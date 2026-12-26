@@ -33,7 +33,7 @@ HTTPS is not optional: browsers only allow offline use and push notifications on
 
 ### Use the published image
 
-Pushing a version tag builds an image for x86 and ARM64 with GitHub Actions and publishes it to the GitHub registry:
+Pushing a version tag runs all tests with GitHub Actions, then builds an image for x86 and ARM64 and publishes it to the GitHub registry:
 
 ```sh
 git tag v0.3.0 && git push origin v0.3.0
